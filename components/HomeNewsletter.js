@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect, useRef } from "react";
-import gsap from "gsap";
+import { useState } from "react";
 import AnimatedButton from "@/components/AnimatedButton";
 
 // Email capture form for the homepage.
@@ -11,49 +10,6 @@ export default function HomeNewsletter() {
   const [submitStatus, setSubmitStatus] = useState('idle'); // 'idle', 'success', 'error'
   const [email, setEmail] = useState('');
   const [consent, setConsent] = useState(false);
-
-  // Refs for button animations
-  const submitButtonRef = useRef(null);
-  const arrowIconRef = useRef(null);
-
-  // GSAP animation for arrow icon rotation on hover
-  useEffect(() => {
-    const button = submitButtonRef.current;
-    const arrowIcon = arrowIconRef.current;
-
-    if (!button || !arrowIcon) return;
-
-    let arrowHoverTl = null;
-
-    const handleMouseEnter = () => {
-      if (isSubmitting) return; // Don't animate if submitting
-      if (arrowHoverTl) arrowHoverTl.kill();
-      arrowHoverTl = gsap.to(arrowIcon, {
-        rotation: 45,
-        duration: 0.3,
-        ease: "power2.out",
-      });
-    };
-
-    const handleMouseLeave = () => {
-      if (isSubmitting) return; // Don't animate if submitting
-      if (arrowHoverTl) arrowHoverTl.kill();
-      arrowHoverTl = gsap.to(arrowIcon, {
-        rotation: 0,
-        duration: 0.3,
-        ease: "power2.out",
-      });
-    };
-
-    button.addEventListener("mouseenter", handleMouseEnter);
-    button.addEventListener("mouseleave", handleMouseLeave);
-
-    return () => {
-      button.removeEventListener("mouseenter", handleMouseEnter);
-      button.removeEventListener("mouseleave", handleMouseLeave);
-      if (arrowHoverTl) arrowHoverTl.kill();
-    };
-  }, [isSubmitting]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -96,23 +52,23 @@ export default function HomeNewsletter() {
   return (
     <section
       aria-labelledby="newsletter-signup"
-      className="mx-auto flex w-full max-w-[1440px] flex-col px-4 py-12 text-[#0C1412] sm:px-6 sm:py-16 md:px-12 md:py-20 lg:px-16"
+      className="mx-auto flex w-full max-w-[1440px] flex-col px-4 py-12 text-foreground sm:px-6 sm:py-16 md:px-12 md:py-20 lg:px-16"
     >
       <div className="mx-auto w-full max-w-7xl space-y-10">
         {/* Top subscription card */}
-        <div className="rounded-xl bg-white p-8 sm:p-10 lg:p-12">
+        <div className="surface-dark rounded-md border border-line bg-background p-8 sm:p-10 lg:p-12">
           <div className="grid gap-8 items-center lg:grid-cols-2 lg:items-center">
             {/* Left: Heading & copy */}
             <div className="space-y-4 max-w-lg mx-auto text-center lg:text-left lg:mx-0">
               <header>
                 <h2
                   id="newsletter-signup"
-                  className="font-inter text-2xl font-normal text-[#000000] sm:text-xl md:text-4xl tracking-[1.5em] leading-[1.5em]"
+                  className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
                 >
                   Subscribe now to stay updated with top news!
                 </h2>
               </header>
-              <p className="mt-1 line-clamp-3 text-base leading-relaxed text-[#0C1412]/80 sm:text-base">
+              <p className="mt-1 line-clamp-3 text-base leading-relaxed text-foreground/80 sm:text-base">
                 Subscribe now to stay updated with all the top news, exclusive insights, and weekly highlights you won&apos;t want to miss.
               </p>
             </div>
@@ -120,22 +76,22 @@ export default function HomeNewsletter() {
             {/* Right: Form */}
             <div className="space-y-4 max-w-md mx-auto lg:max-w-sm lg:ml-auto lg:mx-0">
               {submitStatus === 'success' && (
-                <div className="rounded-2xl bg-green-50 border border-green-200 p-3 flex items-start gap-2">
-                  <svg className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
+                <div role="status" className="m-fade surface-light rounded-md border border-link/30 bg-accent-tint p-3 flex items-start gap-2">
+                  <svg className="w-4 h-4 text-link mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
-                  <p className="text-base text-green-900 sm:text-base">
+                  <p className="text-base text-foreground sm:text-base">
                     Successfully subscribed! Check your inbox (and spam folder) for confirmation.
                   </p>
                 </div>
               )}
 
               {submitStatus === 'error' && (
-                <div className="rounded-2xl bg-red-50 border border-red-200 p-3 flex items-start gap-2">
-                  <svg className="w-4 h-4 text-red-600 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
+                <div role="alert" className="m-fade surface-light rounded-md border border-error/30 bg-card p-3 flex items-start gap-2">
+                  <svg className="w-4 h-4 text-error mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth="2" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
-                  <p className="text-base text-red-900 sm:text-base">
+                  <p className="text-base text-error sm:text-base">
                     Something went wrong. Please make sure you&apos;ve agreed to the terms and try again.
                   </p>
                 </div>
@@ -145,7 +101,7 @@ export default function HomeNewsletter() {
                 onSubmit={handleSubmit}
                 className="space-y-4"
               >
-                <div className="flex flex-row items-center gap-2 rounded-full bg-[#F5F5F5] p-1">
+                <div className="surface-light flex flex-row items-center gap-2 rounded-md border border-card bg-card p-1">
                   <label htmlFor="newsletter-email" className="sr-only">
                     Email address
                   </label>
@@ -158,18 +114,18 @@ export default function HomeNewsletter() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email"
                     disabled={isSubmitting}
-                    className="flex-1 px-4 py-3 text-base text-[#0C1412] placeholder:text-[#0C1412]/50 disabled:opacity-60 disabled:cursor-not-allowed bg-transparent border-0 focus:outline-none focus:ring-0 sm:px-6 sm:py-3"
+                    className="min-w-0 flex-1 px-4 py-3 text-base text-foreground placeholder:text-muted disabled:opacity-60 disabled:cursor-not-allowed bg-transparent border-0 focus:outline-none focus:ring-0 sm:px-6 sm:py-3"
                   />
                   <button
-                    ref={submitButtonRef}
                     type="submit"
                     disabled={isSubmitting}
-                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0C1412] text-sm font-semibold text-white transition-all duration-300 hover:bg-black hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 disabled:opacity-70 disabled:cursor-not-allowed relative overflow-hidden sm:h-12 sm:w-12"
+                    aria-label="Subscribe"
+                    className="btn-primary inline-flex h-11 w-11 shrink-0 items-center justify-center text-sm disabled:opacity-70 disabled:cursor-not-allowed relative overflow-hidden sm:h-12 sm:w-12"
                   >
                     {isSubmitting ? (
                       <>
                         <svg
-                          className="animate-spin h-4 w-4 text-white"
+                          className="animate-spin h-4 w-4"
                           xmlns="http://www.w3.org/2000/svg"
                           fill="none"
                           viewBox="0 0 24 24"
@@ -191,10 +147,9 @@ export default function HomeNewsletter() {
                       </>
                     ) : (
                       <svg
-                        ref={arrowIconRef}
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 24 24"
-                        className="h-5 w-5 transform"
+                        className="m-arrow-diag h-5 w-5"
                         fill="none"
                         stroke="currentColor"
                         strokeWidth="2"
@@ -215,20 +170,20 @@ export default function HomeNewsletter() {
                     type="checkbox"
                     checked={consent}
                     onChange={(e) => setConsent(e.target.checked)}
-                    className="mt-1 h-4 w-4 rounded border-[#0C1412]/30 bg-white accent-black checked:bg-white checked:border-black focus:ring-[#0C1412]"
+                    className="mt-1 h-4 w-4 rounded border-foreground/30 bg-card accent-accent checked:bg-card checked:border-foreground focus:ring-focus"
                   />
-                  <p className="text-xs leading-relaxed text-[#0C1412]/70 sm:text-sm">
+                  <p className="text-xs leading-relaxed text-foreground/70 sm:text-sm">
                     By clicking the Subscribe button, you acknowledge that you have read and agree to our{" "}
                     <Link
                       href="/privacy"
-                      className="font-semibold text-[#0C1412] underline underline-offset-2"
+                      className="font-semibold text-foreground underline underline-offset-2 transition-colors hover:text-link"
                     >
                       Privacy Policy
                     </Link>{" "}
                     and{" "}
                     <Link
                       href="/terms"
-                      className="font-semibold text-[#0C1412] underline underline-offset-2"
+                      className="font-semibold text-foreground underline underline-offset-2 transition-colors hover:text-link"
                     >
                       Terms of Use
                     </Link>
@@ -243,9 +198,9 @@ export default function HomeNewsletter() {
         {/* Bottom grid */}
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {/* YouTube card */}
-          <div className="flex flex-col justify-between rounded-xl bg-white p-6">
+          <div className="flex flex-col justify-between rounded-md border border-line bg-card p-6">
             <div className="space-y-4">
-              <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0C1412] text-white">
+              <div className="inline-flex h-12 w-12 items-center justify-center rounded-md bg-foreground text-white">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 24 24"
@@ -256,10 +211,10 @@ export default function HomeNewsletter() {
                 </svg>
               </div>
               <div className="space-y-1">
-                <p className="text-2xl font-semibold text-[#0C1412]">
+                <p className="text-2xl font-semibold text-foreground">
                   Subscribe us on
                 </p>
-                <p className="text-2xl font-semibold text-[#0C1412]">
+                <p className="text-2xl font-semibold text-foreground">
                   YouTube
                 </p>
               </div>
@@ -277,21 +232,21 @@ export default function HomeNewsletter() {
           </div>
 
           {/* Image tiles */}
-          <div className="aspect-square overflow-hidden rounded-xl bg-gray-200">
+          <div className="aspect-square overflow-hidden rounded-md bg-muted-surface">
             <img
               src="/images/categories/Electric Bikes.webp"
               alt="Curated ride gear on a table"
               className="h-full w-full object-cover"
             />
           </div>
-          <div className="aspect-square overflow-hidden rounded-xl bg-gray-200">
+          <div className="aspect-square overflow-hidden rounded-md bg-muted-surface">
             <img
               src="/images/categories/Electric City Bikes.webp"
               alt="Hands holding a record"
               className="h-full w-full object-cover"
             />
           </div>
-          <div className="aspect-square overflow-hidden rounded-xl bg-gray-200">
+          <div className="aspect-square overflow-hidden rounded-md bg-muted-surface">
             <img
               src="/images/categories/Electric Road Bikes.webp"
               alt="Street market overhead"

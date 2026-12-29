@@ -84,7 +84,7 @@ export function BannerCountdown({
 
   return (
     <>
-      <p className="text-xs font-semibold tabular-nums text-rose-300 md:hidden">
+      <p className="text-xs font-semibold tabular-nums text-white/80 md:hidden">
         Ends in {compactLabel}
       </p>
       <div className="hidden items-center gap-1.5 md:flex">
@@ -121,10 +121,10 @@ export function RotationDots({ count, activeIndex, onSelect }) {
           aria-label={`Show deal ${index + 1} of ${count}`}
           aria-current={index === activeIndex ? "true" : undefined}
           onClick={() => onSelect(index)}
-          className={`h-1.5 rounded-full transition-all duration-300 ${
+          className={`h-1.5 rounded-full transition-all duration-[220ms] ${
             index === activeIndex
-              ? "w-4 bg-[#3e3ce7]"
-              : "w-1.5 bg-white/30 hover:bg-white/50"
+              ? "w-4 bg-accent"
+              : "w-1.5 bg-card/30 hover:bg-card/50"
           }`}
         />
       ))}

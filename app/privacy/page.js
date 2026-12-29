@@ -180,18 +180,18 @@ export default function PrivacyPolicyPage() {
   });
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-6 py-16 text-[#0C1412] md:px-12 lg:px-0">
+    <div className="mx-auto w-full max-w-4xl px-6 py-16 text-foreground md:px-12 lg:px-0">
       <JsonLdSchema data={privacySchema} />
 
       {/* Header */}
-      <header className="mb-16 pb-8 border-b border-[#0C1412]/10">
-        <h1 className="text-4xl font-bold tracking-tight text-[#0C1412] mb-4 md:text-5xl">
+      <header className="mb-16 pb-8 border-b border-line">
+        <h1 className="text-3xl font-bold tracking-tight text-foreground mb-4 md:text-4xl">
           Privacy Policy
         </h1>
-        <p className="text-sm text-[#0C1412]/60 mb-4">
+        <p className="text-sm text-foreground/60 mb-4">
           Last updated: November 16, 2025
         </p>
-        <div className="space-y-3 text-base leading-relaxed text-[#0C1412]/75 md:text-lg">
+        <div className="space-y-3 text-base leading-relaxed text-foreground/75 md:text-lg">
           <p>
             This Privacy Policy describes Our policies and procedures on the
             collection, use and disclosure of Your information when You use the
@@ -207,7 +207,7 @@ export default function PrivacyPolicyPage() {
               href="https://www.termsfeed.com/privacy-policy-generator/"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#3e3ce7] hover:text-[#3e3ce7]/80 transition-colors underline underline-offset-2"
+              className="font-semibold text-link hover:text-link-hover transition-colors underline underline-offset-2"
             >
               Privacy Policy Generator
             </a>
@@ -218,16 +218,16 @@ export default function PrivacyPolicyPage() {
 
       {/* Interpretation and Definitions */}
       <section className="mb-16">
-        <h2 className="text-2xl font-semibold text-[#0C1412] mb-8">
+        <h2 className="text-2xl font-semibold text-foreground mb-8">
           Interpretation and Definitions
         </h2>
 
         <div className="space-y-6 mb-10">
           <div>
-            <h3 className="text-lg font-semibold text-[#0C1412] mb-3">
+            <h3 className="text-lg font-semibold text-foreground mb-3">
               Interpretation
             </h3>
-            <p className="text-base leading-relaxed text-[#0C1412]/75">
+            <p className="text-base leading-relaxed text-foreground/75">
               The words whose initial letters are capitalized have meanings
               defined under the following conditions. The following definitions
               shall have the same meaning regardless of whether they appear in
@@ -236,10 +236,10 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div>
-            <h3 className="text-lg font-semibold text-[#0C1412] mb-4">
+            <h3 className="text-lg font-semibold text-foreground mb-4">
               Definitions
             </h3>
-            <p className="text-base leading-relaxed text-[#0C1412]/75 mb-6">
+            <p className="text-base leading-relaxed text-foreground/75 mb-6">
               For the purposes of this Privacy Policy:
             </p>
           </div>
@@ -250,12 +250,12 @@ export default function PrivacyPolicyPage() {
           {definitions.map((item, index) => (
             <div
               key={item.term}
-              className="pb-6 border-b border-[#0C1412]/10 last:border-b-0 last:pb-0"
+              className="pb-6 border-b border-foreground/10 last:border-b-0 last:pb-0"
             >
-              <h4 className="text-base font-semibold text-[#0C1412] mb-2">
+              <h4 className="text-base font-semibold text-foreground mb-2">
                 {item.term}
               </h4>
-              <p className="text-base leading-relaxed text-[#0C1412]/75">
+              <p className="text-base leading-relaxed text-foreground/75">
                 {item.definition}
               </p>
             </div>
@@ -264,31 +264,31 @@ export default function PrivacyPolicyPage() {
       </section>
 
       {/* Collecting and Using Your Personal Data */}
-      <section className="mb-16 pb-12 border-b border-[#0C1412]/10">
-        <h2 className="text-2xl font-semibold text-[#0C1412] mb-8">
+      <section className="mb-16 pb-12 border-b border-foreground/10">
+        <h2 className="text-2xl font-semibold text-foreground mb-8">
           Collecting and Using Your Personal Data
         </h2>
 
         <div className="space-y-10">
           {/* Types of Data Collected */}
           <div>
-            <h3 className="text-xl font-semibold text-[#0C1412] mb-6">
+            <h3 className="text-xl font-semibold text-foreground mb-6">
               Types of Data Collected
             </h3>
 
             <div className="space-y-8">
               {/* Personal Data */}
               <div>
-                <h4 className="text-lg font-semibold text-[#0C1412] mb-4">
+                <h4 className="text-lg font-semibold text-foreground mb-4">
                   Personal Data
                 </h4>
-                <p className="text-base leading-relaxed text-[#0C1412]/75 mb-4">
+                <p className="text-base leading-relaxed text-foreground/75 mb-4">
                   While using Our Service, We may ask You to provide Us with
                   certain personally identifiable information that can be used
                   to contact or identify You. Personally identifiable
                   information may include, but is not limited to:
                 </p>
-                <ul className="space-y-2 ml-6 text-base leading-relaxed text-[#0C1412]/75">
+                <ul className="space-y-2 ml-6 text-base leading-relaxed text-foreground/75">
                   <li className="list-disc">Email address</li>
                   <li className="list-disc">Usage Data</li>
                 </ul>
@@ -296,10 +296,10 @@ export default function PrivacyPolicyPage() {
 
               {/* Usage Data */}
               <div>
-                <h4 className="text-lg font-semibold text-[#0C1412] mb-4">
+                <h4 className="text-lg font-semibold text-foreground mb-4">
                   Usage Data
                 </h4>
-                <div className="space-y-4 text-base leading-relaxed text-[#0C1412]/75">
+                <div className="space-y-4 text-base leading-relaxed text-foreground/75">
                   <p>
                     Usage Data is collected automatically when using the
                     Service.
@@ -330,10 +330,10 @@ export default function PrivacyPolicyPage() {
 
               {/* Tracking Technologies and Cookies */}
               <div>
-                <h4 className="text-lg font-semibold text-[#0C1412] mb-4">
+                <h4 className="text-lg font-semibold text-foreground mb-4">
                   Tracking Technologies and Cookies
                 </h4>
-                <div className="space-y-4 text-base leading-relaxed text-[#0C1412]/75">
+                <div className="space-y-4 text-base leading-relaxed text-foreground/75">
                   <p>
                     We use Cookies and similar tracking technologies to track
                     the activity on Our Service and store certain information.
@@ -373,7 +373,7 @@ export default function PrivacyPolicyPage() {
                       href="https://www.termsfeed.com/blog/cookies/#What_Are_Cookies"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-semibold text-[#3e3ce7] hover:text-[#3e3ce7]/80 transition-colors underline underline-offset-2"
+                      className="font-semibold text-link hover:text-link-hover transition-colors underline underline-offset-2"
                     >
                       TermsFeed website
                     </a>{' '}
@@ -390,25 +390,25 @@ export default function PrivacyPolicyPage() {
                   {cookies.map((cookie, index) => (
                     <div
                       key={index}
-                      className="pb-6 border-b border-[#0C1412]/10 last:border-b-0 last:pb-0"
+                      className="pb-6 border-b border-foreground/10 last:border-b-0 last:pb-0"
                     >
-                      <h5 className="text-base font-semibold text-[#0C1412] mb-2">
+                      <h5 className="text-base font-semibold text-foreground mb-2">
                         {cookie.name}
                       </h5>
-                      <p className="text-sm text-[#0C1412]/70 mb-1">
+                      <p className="text-sm text-foreground/70 mb-1">
                         Type: {cookie.type}
                       </p>
-                      <p className="text-sm text-[#0C1412]/70 mb-3">
+                      <p className="text-sm text-foreground/70 mb-3">
                         Administered by: {cookie.administered}
                       </p>
-                      <p className="text-base leading-relaxed text-[#0C1412]/75">
+                      <p className="text-base leading-relaxed text-foreground/75">
                         Purpose: {cookie.purpose}
                       </p>
                     </div>
                   ))}
                 </div>
 
-                <p className="mt-6 text-base leading-relaxed text-[#0C1412]/75">
+                <p className="mt-6 text-base leading-relaxed text-foreground/75">
                   For more information about the cookies we use and your choices
                   regarding cookies, please visit our Cookies Policy or the
                   Cookies section of our Privacy Policy.
@@ -419,17 +419,17 @@ export default function PrivacyPolicyPage() {
 
           {/* Use of Your Personal Data */}
           <div>
-            <h3 className="text-xl font-semibold text-[#0C1412] mb-4">
+            <h3 className="text-xl font-semibold text-foreground mb-4">
               Use of Your Personal Data
             </h3>
-            <p className="text-base leading-relaxed text-[#0C1412]/75 mb-6">
+            <p className="text-base leading-relaxed text-foreground/75 mb-6">
               The Company may use Personal Data for the following purposes:
             </p>
             <ul className="space-y-4">
               {usePurposes.map((purpose, index) => (
                 <li key={index} className="ml-6">
-                  <p className="text-base leading-relaxed text-[#0C1412]/75">
-                    <strong className="font-semibold text-[#0C1412]">
+                  <p className="text-base leading-relaxed text-foreground/75">
+                    <strong className="font-semibold text-foreground">
                       {purpose.title}:
                     </strong>{' '}
                     {purpose.description}
@@ -438,15 +438,15 @@ export default function PrivacyPolicyPage() {
               ))}
             </ul>
 
-            <p className="mt-6 mb-4 text-base leading-relaxed text-[#0C1412]/75">
+            <p className="mt-6 mb-4 text-base leading-relaxed text-foreground/75">
               We may share Your personal information in the following
               situations:
             </p>
             <ul className="space-y-3">
               {sharingSituations.map((situation, index) => (
                 <li key={index} className="ml-6">
-                  <p className="text-base leading-relaxed text-[#0C1412]/75">
-                    <strong className="font-semibold text-[#0C1412]">
+                  <p className="text-base leading-relaxed text-foreground/75">
+                    <strong className="font-semibold text-foreground">
                       {situation.title}:
                     </strong>{' '}
                     {situation.description}
@@ -458,10 +458,10 @@ export default function PrivacyPolicyPage() {
 
           {/* Retention of Your Personal Data */}
           <div>
-            <h3 className="text-xl font-semibold text-[#0C1412] mb-4">
+            <h3 className="text-xl font-semibold text-foreground mb-4">
               Retention of Your Personal Data
             </h3>
-            <div className="space-y-4 text-base leading-relaxed text-[#0C1412]/75">
+            <div className="space-y-4 text-base leading-relaxed text-foreground/75">
               <p>
                 The Company will retain Your Personal Data only for as long as
                 is necessary for the purposes set out in this Privacy Policy. We
@@ -482,10 +482,10 @@ export default function PrivacyPolicyPage() {
 
           {/* Transfer of Your Personal Data */}
           <div>
-            <h3 className="text-xl font-semibold text-[#0C1412] mb-4">
+            <h3 className="text-xl font-semibold text-foreground mb-4">
               Transfer of Your Personal Data
             </h3>
-            <div className="space-y-4 text-base leading-relaxed text-[#0C1412]/75">
+            <div className="space-y-4 text-base leading-relaxed text-foreground/75">
               <p>
                 Your information, including Personal Data, is processed at the
                 Company's operating offices and in any other places where the
@@ -512,10 +512,10 @@ export default function PrivacyPolicyPage() {
 
           {/* Delete Your Personal Data */}
           <div>
-            <h3 className="text-xl font-semibold text-[#0C1412] mb-4">
+            <h3 className="text-xl font-semibold text-foreground mb-4">
               Delete Your Personal Data
             </h3>
-            <div className="space-y-4 text-base leading-relaxed text-[#0C1412]/75">
+            <div className="space-y-4 text-base leading-relaxed text-foreground/75">
               <p>
                 You have the right to delete or request that We assist in
                 deleting the Personal Data that We have collected about You.
@@ -542,15 +542,15 @@ export default function PrivacyPolicyPage() {
 
           {/* Disclosure of Your Personal Data */}
           <div>
-            <h3 className="text-xl font-semibold text-[#0C1412] mb-4">
+            <h3 className="text-xl font-semibold text-foreground mb-4">
               Disclosure of Your Personal Data
             </h3>
             <div className="space-y-6">
               <div>
-                <h4 className="text-lg font-semibold text-[#0C1412] mb-3">
+                <h4 className="text-lg font-semibold text-foreground mb-3">
                   Business Transactions
                 </h4>
-                <p className="text-base leading-relaxed text-[#0C1412]/75">
+                <p className="text-base leading-relaxed text-foreground/75">
                   If the Company is involved in a merger, acquisition or asset
                   sale, Your Personal Data may be transferred. We will provide
                   notice before Your Personal Data is transferred and becomes
@@ -558,10 +558,10 @@ export default function PrivacyPolicyPage() {
                 </p>
               </div>
               <div>
-                <h4 className="text-lg font-semibold text-[#0C1412] mb-3">
+                <h4 className="text-lg font-semibold text-foreground mb-3">
                   Law enforcement
                 </h4>
-                <p className="text-base leading-relaxed text-[#0C1412]/75">
+                <p className="text-base leading-relaxed text-foreground/75">
                   Under certain circumstances, the Company may be required to
                   disclose Your Personal Data if required to do so by law or in
                   response to valid requests by public authorities (e.g. a court
@@ -569,14 +569,14 @@ export default function PrivacyPolicyPage() {
                 </p>
               </div>
               <div>
-                <h4 className="text-lg font-semibold text-[#0C1412] mb-3">
+                <h4 className="text-lg font-semibold text-foreground mb-3">
                   Other legal requirements
                 </h4>
-                <p className="text-base leading-relaxed text-[#0C1412]/75 mb-3">
+                <p className="text-base leading-relaxed text-foreground/75 mb-3">
                   The Company may disclose Your Personal Data in the good faith
                   belief that such action is necessary to:
                 </p>
-                <ul className="space-y-2 ml-6 text-base leading-relaxed text-[#0C1412]/75">
+                <ul className="space-y-2 ml-6 text-base leading-relaxed text-foreground/75">
                   {disclosureReasons.map((reason, index) => (
                     <li key={index} className="list-disc">
                       {reason}
@@ -589,10 +589,10 @@ export default function PrivacyPolicyPage() {
 
           {/* Security of Your Personal Data */}
           <div>
-            <h3 className="text-xl font-semibold text-[#0C1412] mb-4">
+            <h3 className="text-xl font-semibold text-foreground mb-4">
               Security of Your Personal Data
             </h3>
-            <p className="text-base leading-relaxed text-[#0C1412]/75">
+            <p className="text-base leading-relaxed text-foreground/75">
               The security of Your Personal Data is important to Us, but
               remember that no method of transmission over the Internet, or
               method of electronic storage is 100% secure. While We strive to
@@ -604,11 +604,11 @@ export default function PrivacyPolicyPage() {
       </section>
 
       {/* Children's Privacy */}
-      <section className="mb-16 pb-12 border-b border-[#0C1412]/10">
-        <h2 className="text-2xl font-semibold text-[#0C1412] mb-6">
+      <section className="mb-16 pb-12 border-b border-foreground/10">
+        <h2 className="text-2xl font-semibold text-foreground mb-6">
           Children's Privacy
         </h2>
-        <div className="space-y-4 text-base leading-relaxed text-[#0C1412]/75">
+        <div className="space-y-4 text-base leading-relaxed text-foreground/75">
           <p>
             Our Service does not address anyone under the age of 13. We do not
             knowingly collect personally identifiable information from anyone
@@ -628,11 +628,11 @@ export default function PrivacyPolicyPage() {
       </section>
 
       {/* Links to Other Websites */}
-      <section className="mb-16 pb-12 border-b border-[#0C1412]/10">
-        <h2 className="text-2xl font-semibold text-[#0C1412] mb-6">
+      <section className="mb-16 pb-12 border-b border-foreground/10">
+        <h2 className="text-2xl font-semibold text-foreground mb-6">
           Links to Other Websites
         </h2>
-        <div className="space-y-4 text-base leading-relaxed text-[#0C1412]/75">
+        <div className="space-y-4 text-base leading-relaxed text-foreground/75">
           <p>
             Our Service may contain links to other websites that are not
             operated by Us. If You click on a third party link, You will be
@@ -648,11 +648,11 @@ export default function PrivacyPolicyPage() {
       </section>
 
       {/* Changes to this Privacy Policy */}
-      <section className="mb-16 pb-12 border-b border-[#0C1412]/10">
-        <h2 className="text-2xl font-semibold text-[#0C1412] mb-6">
+      <section className="mb-16 pb-12 border-b border-foreground/10">
+        <h2 className="text-2xl font-semibold text-foreground mb-6">
           Changes to this Privacy Policy
         </h2>
-        <div className="space-y-4 text-base leading-relaxed text-[#0C1412]/75">
+        <div className="space-y-4 text-base leading-relaxed text-foreground/75">
           <p>
             We may update Our Privacy Policy from time to time. We will notify
             You of any changes by posting the new Privacy Policy on this page.
@@ -671,21 +671,21 @@ export default function PrivacyPolicyPage() {
       </section>
 
       {/* Contact Section */}
-      <section className="mt-16 pt-8 border-t border-[#0C1412]/10">
-        <h2 className="text-xl font-semibold text-[#0C1412] mb-3">
+      <section className="mt-16 pt-8 border-t border-foreground/10">
+        <h2 className="text-xl font-semibold text-foreground mb-3">
           Contact Us
         </h2>
-        <p className="text-base leading-relaxed text-[#0C1412]/75">
+        <p className="text-base leading-relaxed text-foreground/75">
           If you have any questions about this Privacy Policy, You can{' '}
           <Link
             href="/contact"
-            className="font-semibold text-[#3e3ce7] hover:text-[#3e3ce7]/80 transition-colors underline underline-offset-2"
+            className="font-semibold text-link hover:text-link-hover transition-colors underline underline-offset-2"
           >
             contact us
           </Link>
           .
         </p>
       </section>
-    </main>
+    </div>
   );
 }

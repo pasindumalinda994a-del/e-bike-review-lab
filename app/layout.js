@@ -1,3 +1,4 @@
+import { Manrope } from 'next/font/google';
 import './globals.css';
 import DealPopup from '@/components/DealPopup';
 import DealsBanner from '@/components/DealsBanner';
@@ -5,7 +6,6 @@ import SiteFooter from '@/components/SiteFooter';
 import SiteHeader from '@/components/SiteHeader';
 import GoogleAdSense from '@/components/GoogleAdSense';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
-import SmoothScroll from '@/components/SmoothScroll';
 import { getActiveDealPosts } from '@/lib/active-deals';
 import {
   SITE_NAME,
@@ -15,6 +15,12 @@ import {
   DEFAULT_OG_IMAGE,
   DEFAULT_TWITTER_IMAGE,
 } from '@/lib/seo';
+
+const manrope = Manrope({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-manrope',
+});
 
 // Default metadata shared across the entire application.
 export const metadata = {
@@ -97,9 +103,9 @@ export default function RootLayout({ children }) {
   const activeDeals = getActiveDealPosts();
 
   return (
-    <html lang="en">
-      <body className="flex min-h-screen flex-col bg-[#F5F5F5] text-[#0C1412]" suppressHydrationWarning>
-        <SmoothScroll>
+    <html lang="en" className={manrope.variable}>
+      <body className={`${manrope.className} flex min-h-screen flex-col bg-background text-foreground`} suppressHydrationWarning>
+        <>
           <DealsBanner activeDeals={activeDeals} />
           <SiteHeader />
           <main className="flex-1">
@@ -109,7 +115,7 @@ export default function RootLayout({ children }) {
           <DealPopup activeDeals={activeDeals} />
           <GoogleAnalytics />
           <GoogleAdSense />
-        </SmoothScroll>
+        </>
       </body>
     </html>
   );

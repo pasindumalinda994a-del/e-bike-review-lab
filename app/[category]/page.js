@@ -57,7 +57,7 @@ export default async function CategoryPage({ params }) {
   );
 
   return (
-    <main>
+    <div>
       <JsonLdSchema data={categorySchemas} />
       <CategoryHero
         categoryName={seo.heroHeading}
@@ -68,6 +68,6 @@ export default async function CategoryPage({ params }) {
       <CategoryGrid posts={posts} />
 
       <HomeNewsletter />
-    </main>
+    </div>
   );
 }

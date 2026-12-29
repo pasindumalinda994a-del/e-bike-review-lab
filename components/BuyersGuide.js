@@ -21,15 +21,15 @@ export default function BuyersGuide({ content, title, label }) {
       <div className="max-w-4xl space-y-6">
         <div className="space-y-4">
           {label && (
-            <span className="inline-flex items-center rounded-full bg-[#3e3ce7]/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.15em] text-[#3e3ce7]">
+            <span className="inline-flex items-center rounded-full bg-accent-tint ring-1 ring-inset ring-link/20 px-3 py-1 text-xs font-semibold uppercase tracking-[0.15em] text-link">
               {label}
             </span>
           )}
-          <h2 id="buyers-guide" className="text-3xl font-bold leading-tight tracking-tight text-[#0C1412] sm:text-4xl text-left">
+          <h2 id="buyers-guide" className="text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl text-left">
             {title}
           </h2>
         </div>
-        <p className="text-base leading-normal text-black sm:text-base tracking-wide whitespace-pre-line text-left">{content}</p>
+        <p className="whitespace-pre-line text-left text-[1.125rem] leading-[1.7] text-foreground">{content}</p>
       </div>
     </section>
   );

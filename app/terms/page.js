@@ -157,34 +157,34 @@ export default function TermsPage() {
   });
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-6 py-16 text-[#0C1412] md:px-12 lg:px-0">
+    <div className="mx-auto w-full max-w-4xl px-6 py-16 text-foreground md:px-12 lg:px-0">
       <JsonLdSchema data={termsSchema} />
 
       {/* Header */}
-      <header className="mb-16 pb-8 border-b border-[#0C1412]/10">
-        <h1 className="text-4xl font-bold tracking-tight text-[#0C1412] mb-4 md:text-5xl">
+      <header className="mb-16 pb-8 border-b border-line">
+        <h1 className="text-3xl font-bold tracking-tight text-foreground mb-4 md:text-4xl">
           Terms and Conditions
         </h1>
-        <p className="text-sm text-[#0C1412]/60 mb-2">
+        <p className="text-sm text-foreground/60 mb-2">
           Last updated: November 16, 2025
         </p>
-        <p className="text-base leading-relaxed text-[#0C1412]/75 md:text-lg">
+        <p className="text-base leading-relaxed text-foreground/75 md:text-lg">
           Please read these terms and conditions carefully before using Our Service.
         </p>
       </header>
 
       {/* Interpretation and Definitions */}
       <section className="mb-16">
-        <h2 className="text-2xl font-semibold text-[#0C1412] mb-8">
+        <h2 className="text-2xl font-semibold text-foreground mb-8">
           Interpretation and Definitions
         </h2>
 
         <div className="space-y-6 mb-10">
           <div>
-            <h3 className="text-lg font-semibold text-[#0C1412] mb-3">
+            <h3 className="text-lg font-semibold text-foreground mb-3">
               Interpretation
             </h3>
-            <p className="text-base leading-relaxed text-[#0C1412]/75">
+            <p className="text-base leading-relaxed text-foreground/75">
               The words whose initial letters are capitalized have meanings defined
               under the following conditions. The following definitions shall have
               the same meaning regardless of whether they appear in singular or in
@@ -193,10 +193,10 @@ export default function TermsPage() {
           </div>
 
           <div>
-            <h3 className="text-lg font-semibold text-[#0C1412] mb-4">
+            <h3 className="text-lg font-semibold text-foreground mb-4">
               Definitions
             </h3>
-            <p className="text-base leading-relaxed text-[#0C1412]/75 mb-6">
+            <p className="text-base leading-relaxed text-foreground/75 mb-6">
               For the purposes of these Terms and Conditions:
             </p>
           </div>
@@ -205,11 +205,11 @@ export default function TermsPage() {
         {/* Definitions List */}
         <div className="space-y-6">
           {definitions.map((item, index) => (
-            <div key={item.term} className="pb-6 border-b border-[#0C1412]/10 last:border-b-0 last:pb-0">
-              <h4 className="text-base font-semibold text-[#0C1412] mb-2">
+            <div key={item.term} className="pb-6 border-b border-foreground/10 last:border-b-0 last:pb-0">
+              <h4 className="text-base font-semibold text-foreground mb-2">
                 {item.term}
               </h4>
-              <p className="text-base leading-relaxed text-[#0C1412]/75">
+              <p className="text-base leading-relaxed text-foreground/75">
                 {item.definition}
               </p>
             </div>
@@ -220,8 +220,8 @@ export default function TermsPage() {
       {/* Main Sections */}
       <div className="space-y-12">
         {sections.map((section, index) => (
-          <section key={index} className="pb-12 border-b border-[#0C1412]/10 last:border-b-0 last:pb-0">
-            <h2 className="text-2xl font-semibold text-[#0C1412] mb-6">
+          <section key={index} className="pb-12 border-b border-foreground/10 last:border-b-0 last:pb-0">
+            <h2 className="text-2xl font-semibold text-foreground mb-6">
               {section.title}
             </h2>
 
@@ -230,7 +230,7 @@ export default function TermsPage() {
                 {section.content.map((paragraph, pIndex) => (
                   <p
                     key={pIndex}
-                    className="text-base leading-relaxed text-[#0C1412]/75"
+                    className="text-base leading-relaxed text-foreground/75"
                   >
                     {paragraph}
                   </p>
@@ -240,10 +240,10 @@ export default function TermsPage() {
               <div className="space-y-8">
                 {section.subsections.map((subsection, subIndex) => (
                   <div key={subIndex}>
-                    <h3 className="text-lg font-semibold text-[#0C1412] mb-3">
+                    <h3 className="text-lg font-semibold text-foreground mb-3">
                       {subsection.title}
                     </h3>
-                    <p className="text-base leading-relaxed text-[#0C1412]/75">
+                    <p className="text-base leading-relaxed text-foreground/75">
                       {subsection.content}
                     </p>
                   </div>
@@ -255,21 +255,21 @@ export default function TermsPage() {
       </div>
 
       {/* Contact Section */}
-      <section className="mt-16 pt-8 border-t border-[#0C1412]/10">
-        <h2 className="text-xl font-semibold text-[#0C1412] mb-3">
+      <section className="mt-16 pt-8 border-t border-foreground/10">
+        <h2 className="text-xl font-semibold text-foreground mb-3">
           Contact Us
         </h2>
-        <p className="text-base leading-relaxed text-[#0C1412]/75">
+        <p className="text-base leading-relaxed text-foreground/75">
           If you have any questions about these Terms and Conditions, You can{' '}
           <Link
             href="/contact"
-            className="font-semibold text-[#3e3ce7] hover:text-[#3e3ce7]/80 transition-colors underline underline-offset-2"
+            className="font-semibold text-link hover:text-link-hover transition-colors underline underline-offset-2"
           >
             contact us
           </Link>
           .
         </p>
       </section>
-    </main>
+    </div>
   );
 }

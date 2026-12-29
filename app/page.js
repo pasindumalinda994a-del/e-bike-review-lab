@@ -83,7 +83,7 @@ export default async function HomePage() {
   const latestPostsMax = 6;
 
   return (
-    <main className="flex min-h-screen flex-col bg-[#F5F5F5]">
+    <div className="flex min-h-screen flex-col bg-background">
       <JsonLdSchema data={buildWebsiteSchema()} />
       {heroPrimary ? (
         <Hero
@@ -108,7 +108,7 @@ export default async function HomePage() {
         src="http://classic.avantlink.com/affiliate_app_confirm.php?mode=js&authResponse=9bf780bdf12e6d1f7d42cfdc557706a3fcce6085"
         strategy="afterInteractive"
       />
-    </main>
+    </div>
   );
 }
 

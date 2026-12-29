@@ -1,9 +1,11 @@
-import Link from "next/link";
 import Image from "next/image";
 import ComparisonTable from "@/components/ComparisonTable";
 import DetailedProductReviews from "@/components/DetailedProductReviews";
 import BuyersGuide from "@/components/BuyersGuide";
 import SidebarContent from "@/components/SidebarContent";
+import ArticleBreadcrumb from "@/components/articles/ArticleBreadcrumb";
+import ArticleFaq from "@/components/articles/ArticleFaq";
+import RelatedLinks from "@/components/articles/RelatedLinks";
 import { renderInlineMarkdownLinks } from "@/lib/render-inline-markdown-links";
 
 /**
@@ -49,50 +51,26 @@ export default function MoneyArticle({ post, publishedDate }) {
           {/* Text content wrapper - constrained width */}
           <div className="max-w-4xl">
             {/* Breadcrumb Navigation */}
-            <nav className="mb-6 sm:mb-8" aria-label="Breadcrumb">
-              <ol className="flex items-center gap-2 text-sm text-[#666666]">
-                <li>
-                  <Link
-                    href="/"
-                    className="transition-colors hover:text-[#0C1412]"
-                  >
-                    Home
-                  </Link>
-                </li>
-                {post.categorySlug && post.category && (
-                  <>
-                    <li className="text-[#999999]">/</li>
-                    <li>
-                      <Link
-                        href={`/${post.categorySlug}`}
-                        className="transition-colors hover:text-[#0C1412]"
-                      >
-                        {post.category}
-                      </Link>
-                    </li>
-                  </>
-                )}
-                {post.h1 && (
-                  <>
-                    <li className="text-[#999999]">/</li>
-                    <li className="text-[#0C1412] font-medium" aria-current="page">
-                      {post.h1}
-                    </li>
-                  </>
-                )}
-              </ol>
-            </nav>
+            <ArticleBreadcrumb
+              items={[
+                { href: "/", label: "Home" },
+                post.categorySlug && post.category
+                  ? { href: `/${post.categorySlug}`, label: post.category }
+                  : null,
+                post.h1 ? { label: post.h1 } : null,
+              ]}
+            />
 
             {/* SEO: H1 - Only ONE per page, different from SEO title, includes keyword variation */}
             {post.h1 && (
-              <h1 className="text-3xl font-bold leading-[1.2] tracking-[-0.02em] text-[#0C1412] sm:text-3xl md:text-4xl lg:text-5xl text-left">
+              <h1 className="text-3xl font-bold leading-[1.15] tracking-[-0.02em] text-foreground sm:text-4xl text-left">
                 {post.h1}
               </h1>
             )}
 
             {/* Meta Description - Below title */}
             {post.metaDescription && (
-              <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left mt-4 sm:mt-5">
+              <p className="text-[1.125rem] leading-[1.7] text-foreground text-left mt-4 sm:mt-5">
                 {post.metaDescription}
               </p>
             )}
@@ -110,14 +88,14 @@ export default function MoneyArticle({ post, publishedDate }) {
                 quality={75}
               />
             </div>
-            <span className="text-sm sm:text-base font-medium text-[#0C1412]">
+            <span className="text-sm sm:text-base font-medium text-foreground">
               @ebikereviewlab
             </span>
           </div>
 
           {/* Hero Image - Main image container below title - Full width */}
           {post.articleHeroImage && (
-            <figure className="relative overflow-hidden rounded-2xl mt-4 sm:mt-6">
+            <figure className="relative overflow-hidden rounded-md mt-4 sm:mt-6">
               <div className="aspect-[21/9] w-full">
                 <Image
                   src={post.articleHeroImage}
@@ -142,7 +120,7 @@ export default function MoneyArticle({ post, publishedDate }) {
             <div className="flex flex-wrap items-center gap-4 mt-4 sm:mt-6">
               {/* Category Label */}
               {post.category && (
-                <span className="inline-flex items-center justify-center px-4 py-2 bg-black text-white text-xs font-semibold tracking-wide uppercase rounded-lg">
+                <span className="inline-flex items-center justify-center px-3 py-1.5 bg-graphite text-accent text-xs font-semibold tracking-[0.08em] uppercase rounded-sm">
                   {post.category}
                 </span>
               )}
@@ -158,7 +136,7 @@ export default function MoneyArticle({ post, publishedDate }) {
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="h-5 w-5 text-[#0C1412]"
+                    className="h-5 w-5 text-foreground"
                     aria-hidden="true"
                   >
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
@@ -168,7 +146,7 @@ export default function MoneyArticle({ post, publishedDate }) {
                   </svg>
                   <time
                     dateTime={dateObj ? dateObj.toISOString() : undefined}
-                    className="text-sm font-medium text-[#0C1412]"
+                    className="text-sm font-medium text-foreground"
                   >
                     {formattedDate}
                   </time>
@@ -189,10 +167,10 @@ export default function MoneyArticle({ post, publishedDate }) {
             <section className="pt-0 sm:pt-2">
               <div className="max-w-4xl space-y-4">
                 {introductionParagraphs.map((paragraph, index) => (
-                  <p key={index} className="text-base leading-normal text-black sm:text-base tracking-wide text-left">{renderInlineMarkdownLinks(paragraph)}</p>
+                  <p key={index} className="text-[1.125rem] leading-[1.7] text-foreground text-left">{renderInlineMarkdownLinks(paragraph)}</p>
                 ))}
                 {secondaryParagraphs.map((paragraph, index) => (
-                  <p key={`secondary-${index}`} className="text-base leading-normal text-black sm:text-base tracking-wide text-left">{renderInlineMarkdownLinks(paragraph)}</p>
+                  <p key={`secondary-${index}`} className="text-[1.125rem] leading-[1.7] text-foreground text-left">{renderInlineMarkdownLinks(paragraph)}</p>
                 ))}
               </div>
             </section>
@@ -205,12 +183,12 @@ export default function MoneyArticle({ post, publishedDate }) {
                 {post.topProductsIntroHeading && (
                   <h2
                     id="top-products-intro"
-                    className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-[#0C1412] sm:text-3xl text-left"
+                    className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-3xl text-left"
                   >
                     {post.topProductsIntroHeading}
                   </h2>
                 )}
-                <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+                <p className="text-[1.125rem] leading-[1.7] text-foreground text-left">
                   {post.topProductsIntro}
                 </p>
               </div>
@@ -240,7 +218,7 @@ export default function MoneyArticle({ post, publishedDate }) {
                   {post.buyersGuideTitle && (
                     <h2
                       id="buyers-guide-heading"
-                      className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-[#0C1412] sm:text-3xl text-left"
+                      className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-3xl text-left"
                     >
                       {post.buyersGuideTitle}
                     </h2>
@@ -250,7 +228,7 @@ export default function MoneyArticle({ post, publishedDate }) {
                 {/* Buyer's Guide Image - Content width */}
                 {post.buyersGuideImage && (
                   <div className="max-w-4xl">
-                    <figure className="relative overflow-hidden rounded-lg">
+                    <figure className="relative overflow-hidden rounded-md">
                       <div className="aspect-[16/9] w-full relative">
                         <Image
                           src={post.buyersGuideImage}
@@ -277,19 +255,19 @@ export default function MoneyArticle({ post, publishedDate }) {
                       key={section.title || index}
                       className="pt-6 sm:pt-8"
                     >
-                      <h3 className="mb-4 text-xl font-semibold leading-[1.3] tracking-[-0.01em] text-[#0C1412] sm:text-2xl text-left">
+                      <h3 className="mb-4 text-xl font-semibold leading-[1.3] tracking-[-0.01em] text-foreground sm:text-2xl text-left">
                         {section.title}
                       </h3>
                       <div className="space-y-4">
                         {section.paragraphs?.map((paragraph, index) => (
-                          <p key={index} className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+                          <p key={index} className="text-[1.125rem] leading-[1.7] text-foreground text-left">
                             {renderInlineMarkdownLinks(paragraph)}
                           </p>
                         ))}
                         {section.bullets?.length ? (
                           <ul className="space-y-3 text-left">
                             {section.bullets.map((bullet, index) => (
-                              <li key={index} className="text-base leading-normal text-black sm:text-base tracking-wide relative pl-6 before:absolute before:left-0 before:top-[0.6em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-black before:content-['']">
+                              <li key={index} className="text-base leading-normal text-foreground sm:text-base tracking-normal relative pl-6 before:absolute before:left-0 before:top-[0.6em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-foreground before:content-['']">
                                 {renderInlineMarkdownLinks(bullet)}
                               </li>
                             ))}
@@ -312,125 +290,30 @@ export default function MoneyArticle({ post, publishedDate }) {
           )}
 
           {/* FAQ Section - Toggle Box Style (matching InformationalArticle.js) */}
-          {post.faq && Array.isArray(post.faq) && post.faq.length > 0 && post.faqTitle && (
-            <section className="space-y-8 py-12" aria-labelledby="faq-heading">
-              <header className="max-w-4xl space-y-3">
-                <h2
-                  id="faq-heading"
-                  className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-[#0C1412] sm:text-3xl text-left"
-                >
-                  {post.faqTitle}
-                </h2>
-              </header>
-              <div className="max-w-4xl space-y-3">
-                {post.faq.map((item, index) => {
-                  const question = item.question ?? `FAQ ${index + 1}`;
-                  const answer = item.answer ?? '';
-                  const summaryId = `faq-summary-${index}`;
-                  const contentId = `faq-panel-${index}`;
-
-                  return (
-                    <details
-                      key={index}
-                      className="group rounded-lg bg-white p-5 sm:p-6"
-                    >
-                      <summary
-                        id={summaryId}
-                        className="flex cursor-pointer items-center justify-between gap-4 text-left text-base font-semibold text-[#111827] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3e3ce7] focus-visible:ring-offset-2 sm:text-lg"
-                      >
-                        <span>{question}</span>
-                        <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg border border-[#e5e7eb] text-[#6b7280] transition-all group-open:rotate-45 group-open:border-[#3e3ce7] group-open:text-[#3e3ce7]">
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2.5"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="h-5 w-5"
-                            aria-hidden="true"
-                          >
-                            <path d="M12 5v14" />
-                            <path d="M5 12h14" />
-                          </svg>
-                        </span>
-                      </summary>
-                      {answer && (
-                        <div
-                          id={contentId}
-                          role="region"
-                          aria-labelledby={summaryId}
-                          className="mt-4 space-y-4 pt-4"
-                        >
-                          {Array.isArray(answer) ? (
-                            answer.map((paragraph, pIndex) => (
-                              <p key={pIndex} className="text-base leading-normal text-black sm:text-base tracking-wide text-left">{renderInlineMarkdownLinks(paragraph)}</p>
-                            ))
-                          ) : (
-                            <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left">{renderInlineMarkdownLinks(answer)}</p>
-                          )}
-                        </div>
-                      )}
-                    </details>
-                  );
-                })}
-              </div>
-            </section>
-          )}
+          <ArticleFaq
+            title={post.faqTitle}
+            items={post.faq}
+            renderAnswer={(answer) =>
+              Array.isArray(answer) ? (
+                answer.map((paragraph, pIndex) => (
+                  <p key={pIndex} className="text-left text-[1.125rem] leading-[1.7] text-foreground">
+                    {renderInlineMarkdownLinks(paragraph)}
+                  </p>
+                ))
+              ) : (
+                <p className="text-left text-[1.125rem] leading-[1.7] text-foreground">
+                  {renderInlineMarkdownLinks(answer)}
+                </p>
+              )
+            }
+          />
 
           {/* Internal Links Section - SEO optimized */}
-          {post.internalLinks && Array.isArray(post.internalLinks) && post.internalLinks.length > 0 && post.internalLinksTitle && (
-            <section className="space-y-4" aria-labelledby="related-content">
-              <div className="max-w-4xl">
-                <h2
-                  id="related-content"
-                  className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-[#0C1412] sm:text-3xl text-left"
-                >
-                  {post.internalLinksTitle}
-                </h2>
-                <nav aria-label="Related articles">
-                  <ul className="space-y-3 mt-4">
-                    {post.internalLinks.map((link, index) => (
-                      <li key={index}>
-                        <Link
-                          href={link.url}
-                          className="group flex items-start gap-3 pt-4 transition-all"
-                        >
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#3e3ce7] transition-colors group-hover:text-[#3e3ce7]/80"
-                            aria-hidden="true"
-                          >
-                            <path d="M5 12h14" />
-                            <path d="M12 5l7 7-7 7" />
-                          </svg>
-                          <div className="flex-1">
-                            <span className="font-semibold text-[#0C1412] transition-colors group-hover:text-[#3e3ce7]">
-                              {link.text}
-                            </span>
-                            {link.description && (
-                              <p className="mt-1 text-base leading-normal text-black sm:text-base tracking-wide text-left">{link.description}</p>
-                            )}
-                          </div>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              </div>
-            </section>
-          )}
+          <RelatedLinks title={post.internalLinksTitle} links={post.internalLinks} />
         </div>
 
         {/* Right Column - Sidebar */}
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
           <SidebarContent />
         </div>
       </div>

@@ -41,11 +41,11 @@ export default function HomeImageGallery({ posts = [] }) {
         <header className="space-y-3 text-center sm:space-y-4">
           <h2
             id="field-moments"
-            className="text-xs font-semibold uppercase tracking-[0.4em] text-[#3e3ce7] sm:text-sm"
+            className="text-xs font-semibold uppercase tracking-[0.4em] text-link sm:text-sm"
           >
             Latest Informational Guides
           </h2>
-          <p className="text-3xl font-bold leading-tight tracking-tight text-[#0C1412] sm:text-4xl md:text-5xl">
+          <p className="text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl md:text-5xl">
             Fresh Insights for Smarter E-Bike Decisions
           </p>
         </header>
@@ -55,7 +55,7 @@ export default function HomeImageGallery({ posts = [] }) {
             <Link
               key={post.slug}
               href={`/${post.categorySlug}/${post.slug}`}
-              className="group relative overflow-hidden rounded-3xl border border-[#0C1412]/10 bg-white shadow-lg transition-all duration-300 hover:border-[#3e3ce7]/30 hover:shadow-xl hover:shadow-[#3e3ce7]/10 hover:-translate-y-1"
+              className="group relative overflow-hidden rounded-md border border-foreground/10 bg-card  transition-all duration-300 hover:border-foreground/30 hover: hover:shadow-none hover:-translate-y-1"
               style={{ minHeight: "320px" }}
             >
               <Image
@@ -68,7 +68,7 @@ export default function HomeImageGallery({ posts = [] }) {
                 loading={index < 2 ? undefined : "lazy"}
                 quality={index < 2 ? 75 : 70}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0C1412]/90 via-[#0C1412]/40 to-transparent" />
+              <div className="absolute inset-0 bg-foreground/55" />
               <div className="absolute bottom-0 left-0 right-0 space-y-3 p-6 text-white sm:p-8">
                 <span className="inline-block text-xs font-semibold uppercase tracking-[0.3em] text-white/80">
                   {post.category}

@@ -3,8 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronDown, X, ArrowRight } from 'lucide-react';
-import { useState, useEffect, useRef } from 'react';
-import gsap from 'gsap';
+import { useState, useEffect } from 'react';
 import { categories } from '@/content/categories';
 import { brandArticles } from '@/content/posts/brand-articles';
 import AnimatedButton from '@/components/AnimatedButton';
@@ -38,20 +37,24 @@ const CATEGORY_REVIEW_LINKS = categories
   label: category.name,
 }));
 
-function DropdownAnimatedLink({ href, label }) {
+const TOP_LINKS = [
+  { href: "/guides", label: "Guides" },
+  { href: "/about", label: "About Us" },
+  { href: "/contact", label: "Contact Us" },
+];
+
+const NAV_LINK_CLASS =
+  "nav-link inline-flex items-center px-3 py-1.5 text-sm font-semibold text-foreground";
+
+function DropdownLink({ href, label }) {
   return (
     <Link
       href={href}
-      className="group/dropdown-link block w-full overflow-hidden rounded-sm py-1.5 text-sm font-semibold leading-5 text-black"
+      // The header persists across navigation, so release focus to close the menu.
+      onClick={(event) => event.currentTarget.blur()}
+      className="menu-link -mx-2 block rounded-sm px-2 py-1.5 text-sm font-semibold leading-5 text-foreground"
     >
-      <span className="relative block pr-2">
-        <span className="block transition-transform duration-200 ease-out group-hover/dropdown-link:-translate-y-[130%]">
-          {label}
-        </span>
-        <span className="absolute left-0 top-0 block w-full translate-y-[130%] transition-transform duration-200 ease-out group-hover/dropdown-link:translate-y-0">
-          {label}
-        </span>
-      </span>
+      {label}
     </Link>
   );
 }
@@ -60,31 +63,12 @@ function DropdownAnimatedLink({ href, label }) {
 export default function SiteHeader() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isReviewsOpen, setIsReviewsOpen] = useState(false);
-  
-  // Refs for nav elements
-  const reviewsButtonRef = useRef(null);
-  const reviewsTopTextRef = useRef(null);
-  const reviewsBottomTextRef = useRef(null);
-  
-  const guidesLinkRef = useRef(null);
-  const guidesTopTextRef = useRef(null);
-  const guidesBottomTextRef = useRef(null);
-  
-  const aboutLinkRef = useRef(null);
-  const aboutTopTextRef = useRef(null);
-  const aboutBottomTextRef = useRef(null);
-  
-  const contactLinkRef = useRef(null);
-  const contactTopTextRef = useRef(null);
-  const contactBottomTextRef = useRef(null);
-  
-  const isInitialMount = useRef(true);
 
-  // Close mobile menu when clicking outside
+  // Lock page scroll while the mobile menu is open
   useEffect(() => {
     // Only run on client side after hydration
     if (typeof window === 'undefined') return;
-    
+
     if (isMobileMenuOpen) {
       document.body.style.overflow = 'hidden';
     } else {
@@ -95,296 +79,11 @@ export default function SiteHeader() {
     };
   }, [isMobileMenuOpen]);
 
-  // GSAP animations for nav links
-  useEffect(() => {
-    const reviewsButton = reviewsButtonRef.current;
-    const reviewsTopText = reviewsTopTextRef.current;
-    const reviewsBottomText = reviewsBottomTextRef.current;
-    
-    const guidesLink = guidesLinkRef.current;
-    const guidesTopText = guidesTopTextRef.current;
-    const guidesBottomText = guidesBottomTextRef.current;
-    
-    const aboutLink = aboutLinkRef.current;
-    const aboutTopText = aboutTopTextRef.current;
-    const aboutBottomText = aboutBottomTextRef.current;
-    
-    const contactLink = contactLinkRef.current;
-    const contactTopText = contactTopTextRef.current;
-    const contactBottomText = contactBottomTextRef.current;
-
-    if (!reviewsButton || !reviewsTopText || !reviewsBottomText ||
-        !guidesLink || !guidesTopText || !guidesBottomText ||
-        !aboutLink || !aboutTopText || !aboutBottomText ||
-        !contactLink || !contactTopText || !contactBottomText) return;
-
-    // Set initial state
-    if (isInitialMount.current) {
-      gsap.set([reviewsTopText, guidesTopText, aboutTopText, contactTopText], { y: 0, opacity: 1 });
-      gsap.set([reviewsBottomText, guidesBottomText, aboutBottomText, contactBottomText], { y: "-100%", opacity: 1 });
-      isInitialMount.current = false;
-    }
-
-    let reviewsHoverTl = null;
-    let guidesHoverTl = null;
-    let aboutHoverTl = null;
-    let contactHoverTl = null;
-
-    // Reviews button animations
-    const handleReviewsMouseEnter = () => {
-      if (reviewsHoverTl) reviewsHoverTl.kill();
-      reviewsHoverTl = gsap.timeline();
-      reviewsHoverTl.to(reviewsTopText, {
-        y: "-100%",
-        opacity: 1,
-        duration: 0.2,
-        ease: "power2.inOut",
-      });
-      reviewsHoverTl.to(reviewsBottomText, {
-        y: 0,
-        opacity: 1,
-        duration: 0.2,
-        ease: "power2.inOut",
-      }, "<0.1");
-    };
-
-    const handleReviewsMouseLeave = () => {
-      if (reviewsHoverTl) reviewsHoverTl.kill();
-      reviewsHoverTl = gsap.timeline();
-      reviewsHoverTl.to(reviewsBottomText, {
-        y: "100%",
-        opacity: 1,
-        duration: 0.2,
-        ease: "power2.inOut",
-      });
-      reviewsHoverTl.to(reviewsTopText, {
-        y: 0,
-        opacity: 1,
-        duration: 0.2,
-        ease: "power2.inOut",
-      }, "<0.1");
-    };
-
-    const handleReviewsClick = () => {
-      if (reviewsHoverTl) reviewsHoverTl.kill();
-      reviewsHoverTl = gsap.timeline();
-      reviewsHoverTl.to(reviewsTopText, {
-        y: "-100%",
-        opacity: 1,
-        duration: 0.2,
-        ease: "power2.inOut",
-      });
-      reviewsHoverTl.to(reviewsBottomText, {
-        y: 0,
-        opacity: 1,
-        duration: 0.2,
-        ease: "power2.inOut",
-      }, "<0.1");
-    };
-
-    // Guides link animations
-    const handleGuidesMouseEnter = () => {
-      if (guidesHoverTl) guidesHoverTl.kill();
-      guidesHoverTl = gsap.timeline();
-      guidesHoverTl.to(guidesTopText, {
-        y: "-100%",
-        opacity: 1,
-        duration: 0.2,
-        ease: "power2.inOut",
-      });
-      guidesHoverTl.to(guidesBottomText, {
-        y: 0,
-        opacity: 1,
-        duration: 0.2,
-        ease: "power2.inOut",
-      }, "<0.1");
-    };
-
-    const handleGuidesMouseLeave = () => {
-      if (guidesHoverTl) guidesHoverTl.kill();
-      guidesHoverTl = gsap.timeline();
-      guidesHoverTl.to(guidesBottomText, {
-        y: "100%",
-        opacity: 1,
-        duration: 0.2,
-        ease: "power2.inOut",
-      });
-      guidesHoverTl.to(guidesTopText, {
-        y: 0,
-        opacity: 1,
-        duration: 0.2,
-        ease: "power2.inOut",
-      }, "<0.1");
-    };
-
-    const handleGuidesClick = () => {
-      if (guidesHoverTl) guidesHoverTl.kill();
-      guidesHoverTl = gsap.timeline();
-      guidesHoverTl.to(guidesTopText, {
-        y: "-100%",
-        opacity: 1,
-        duration: 0.2,
-        ease: "power2.inOut",
-      });
-      guidesHoverTl.to(guidesBottomText, {
-        y: 0,
-        opacity: 1,
-        duration: 0.2,
-        ease: "power2.inOut",
-      }, "<0.1");
-    };
-
-    // About link animations
-    const handleAboutMouseEnter = () => {
-      if (aboutHoverTl) aboutHoverTl.kill();
-      aboutHoverTl = gsap.timeline();
-      aboutHoverTl.to(aboutTopText, {
-        y: "-100%",
-        opacity: 1,
-        duration: 0.2,
-        ease: "power2.inOut",
-      });
-      aboutHoverTl.to(aboutBottomText, {
-        y: 0,
-        opacity: 1,
-        duration: 0.2,
-        ease: "power2.inOut",
-      }, "<0.1");
-    };
-
-    const handleAboutMouseLeave = () => {
-      if (aboutHoverTl) aboutHoverTl.kill();
-      aboutHoverTl = gsap.timeline();
-      aboutHoverTl.to(aboutBottomText, {
-        y: "100%",
-        opacity: 1,
-        duration: 0.2,
-        ease: "power2.inOut",
-      });
-      aboutHoverTl.to(aboutTopText, {
-        y: 0,
-        opacity: 1,
-        duration: 0.2,
-        ease: "power2.inOut",
-      }, "<0.1");
-    };
-
-    const handleAboutClick = () => {
-      if (aboutHoverTl) aboutHoverTl.kill();
-      aboutHoverTl = gsap.timeline();
-      aboutHoverTl.to(aboutTopText, {
-        y: "-100%",
-        opacity: 1,
-        duration: 0.2,
-        ease: "power2.inOut",
-      });
-      aboutHoverTl.to(aboutBottomText, {
-        y: 0,
-        opacity: 1,
-        duration: 0.2,
-        ease: "power2.inOut",
-      }, "<0.1");
-    };
-
-    // Contact link animations
-    const handleContactMouseEnter = () => {
-      if (contactHoverTl) contactHoverTl.kill();
-      contactHoverTl = gsap.timeline();
-      contactHoverTl.to(contactTopText, {
-        y: "-100%",
-        opacity: 1,
-        duration: 0.2,
-        ease: "power2.inOut",
-      });
-      contactHoverTl.to(contactBottomText, {
-        y: 0,
-        opacity: 1,
-        duration: 0.2,
-        ease: "power2.inOut",
-      }, "<0.1");
-    };
-
-    const handleContactMouseLeave = () => {
-      if (contactHoverTl) contactHoverTl.kill();
-      contactHoverTl = gsap.timeline();
-      contactHoverTl.to(contactBottomText, {
-        y: "100%",
-        opacity: 1,
-        duration: 0.2,
-        ease: "power2.inOut",
-      });
-      contactHoverTl.to(contactTopText, {
-        y: 0,
-        opacity: 1,
-        duration: 0.2,
-        ease: "power2.inOut",
-      }, "<0.1");
-    };
-
-    const handleContactClick = () => {
-      if (contactHoverTl) contactHoverTl.kill();
-      contactHoverTl = gsap.timeline();
-      contactHoverTl.to(contactTopText, {
-        y: "-100%",
-        opacity: 1,
-        duration: 0.2,
-        ease: "power2.inOut",
-      });
-      contactHoverTl.to(contactBottomText, {
-        y: 0,
-        opacity: 1,
-        duration: 0.2,
-        ease: "power2.inOut",
-      }, "<0.1");
-    };
-
-    // Add event listeners
-    reviewsButton.addEventListener("mouseenter", handleReviewsMouseEnter);
-    reviewsButton.addEventListener("mouseleave", handleReviewsMouseLeave);
-    reviewsButton.addEventListener("click", handleReviewsClick);
-
-    guidesLink.addEventListener("mouseenter", handleGuidesMouseEnter);
-    guidesLink.addEventListener("mouseleave", handleGuidesMouseLeave);
-    guidesLink.addEventListener("click", handleGuidesClick);
-
-    aboutLink.addEventListener("mouseenter", handleAboutMouseEnter);
-    aboutLink.addEventListener("mouseleave", handleAboutMouseLeave);
-    aboutLink.addEventListener("click", handleAboutClick);
-
-    contactLink.addEventListener("mouseenter", handleContactMouseEnter);
-    contactLink.addEventListener("mouseleave", handleContactMouseLeave);
-    contactLink.addEventListener("click", handleContactClick);
-
-    // Cleanup
-    return () => {
-      reviewsButton.removeEventListener("mouseenter", handleReviewsMouseEnter);
-      reviewsButton.removeEventListener("mouseleave", handleReviewsMouseLeave);
-      reviewsButton.removeEventListener("click", handleReviewsClick);
-
-      guidesLink.removeEventListener("mouseenter", handleGuidesMouseEnter);
-      guidesLink.removeEventListener("mouseleave", handleGuidesMouseLeave);
-      guidesLink.removeEventListener("click", handleGuidesClick);
-
-      aboutLink.removeEventListener("mouseenter", handleAboutMouseEnter);
-      aboutLink.removeEventListener("mouseleave", handleAboutMouseLeave);
-      aboutLink.removeEventListener("click", handleAboutClick);
-
-      contactLink.removeEventListener("mouseenter", handleContactMouseEnter);
-      contactLink.removeEventListener("mouseleave", handleContactMouseLeave);
-      contactLink.removeEventListener("click", handleContactClick);
-
-      if (reviewsHoverTl) reviewsHoverTl.kill();
-      if (guidesHoverTl) guidesHoverTl.kill();
-      if (aboutHoverTl) aboutHoverTl.kill();
-      if (contactHoverTl) contactHoverTl.kill();
-    };
-  }, []);
-
   return (
-    <header className="z-50 py-2">
+    <header className="sticky top-0 z-50 border-b border-line bg-card py-2 shadow-[inset_0_3px_0_var(--graphite)]">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col px-4 sm:px-6 md:px-12 lg:px-16">
         <div className="mx-auto w-full max-w-7xl">
-          <div className="bg-[#f5f5f5] hover:bg-white rounded-lg flex items-center justify-between px-3 md:px-6 py-3">
+          <div className="flex items-center justify-between py-3">
           <div className="flex items-center gap-8">
             {/* Logo */}
             <Link href="/" className="flex items-center z-50">
@@ -397,91 +96,47 @@ export default function SiteHeader() {
                 className="h-auto w-auto"
               />
             </Link>
-            
+
             {/* Desktop Navigation */}
             <nav className="hidden md:flex items-center gap-2">
-            <div className="group relative flex items-center">
+            <div className="nav-menu-trigger relative flex items-center">
               <button
-                ref={reviewsButtonRef}
                 type="button"
-                className="text-black text-sm font-semibold focus:outline-none px-3 relative inline-flex items-center overflow-hidden"
+                className={NAV_LINK_CLASS}
                 aria-haspopup="true"
               >
-                <span className="block relative">
-                  <span ref={reviewsTopTextRef} className="block">
-                    Reviews
-                  </span>
-                  <span ref={reviewsBottomTextRef} className="block absolute top-0 left-0 w-full">
-                    Reviews
-                  </span>
-                </span>
+                Reviews
               </button>
-              <div className="pointer-events-none invisible absolute left-0 top-full z-30 flex min-w-[520px] translate-y-5 overflow-hidden rounded-lg bg-white opacity-0 shadow-xl transition-all duration-200 ease-out group-hover:pointer-events-auto group-hover:visible group-hover:translate-y-7 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:translate-y-7 group-focus-within:opacity-100">
-                <div className="min-w-[260px] space-y-0.5 border-r border-neutral-100 px-4 py-4">
-                  <div className="pb-2 text-xs font-semibold uppercase tracking-wide text-neutral-500">
-                    Categories
+              <div className="nav-menu">
+                <div className="flex min-w-[520px] rounded-md border border-line bg-card">
+                  <div className="min-w-[260px] space-y-0.5 border-r border-line px-4 py-4">
+                    <div className="pb-2 text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+                      Categories
+                    </div>
+                    {CATEGORY_REVIEW_LINKS.map((link) => (
+                      <DropdownLink key={link.href} href={link.href} label={link.label} />
+                    ))}
                   </div>
-                  {CATEGORY_REVIEW_LINKS.map((link) => (
-                    <DropdownAnimatedLink key={link.href} href={link.href} label={link.label} />
-                  ))}
-                </div>
-                <div className="min-w-[220px] space-y-0.5 px-4 py-4">
-                  <div className="pb-2 text-xs font-semibold uppercase tracking-wide text-neutral-500">
-                    Brand
+                  <div className="min-w-[220px] space-y-0.5 px-4 py-4">
+                    <div className="pb-2 text-xs font-semibold uppercase tracking-[0.08em] text-muted">
+                      Brand
+                    </div>
+                    {BRAND_REVIEW_LINKS.map((link) => (
+                      <DropdownLink key={link.href} href={link.href} label={link.label} />
+                    ))}
                   </div>
-                  {BRAND_REVIEW_LINKS.map((link) => (
-                    <DropdownAnimatedLink key={link.href} href={link.href} label={link.label} />
-                  ))}
                 </div>
               </div>
             </div>
 
-            <Link
-              ref={guidesLinkRef}
-              href="/guides"
-              className="text-black text-sm font-semibold px-3 relative inline-flex items-center overflow-hidden"
-            >
-              <span className="block relative">
-                <span ref={guidesTopTextRef} className="block">
-                  Guides
-                </span>
-                <span ref={guidesBottomTextRef} className="block absolute top-0 left-0 w-full">
-                  Guides
-                </span>
-              </span>
-            </Link>
-
-            <Link
-              ref={aboutLinkRef}
-              href="/about"
-              className="text-black text-sm font-semibold px-3 relative inline-flex items-center overflow-hidden"
-            >
-              <span className="block relative">
-                <span ref={aboutTopTextRef} className="block">
-                  About Us
-                </span>
-                <span ref={aboutBottomTextRef} className="block absolute top-0 left-0 w-full">
-                  About Us
-                </span>
-              </span>
-            </Link>
-            <Link
-              ref={contactLinkRef}
-              href="/contact"
-              className="text-black text-sm font-semibold px-3 relative inline-flex items-center overflow-hidden"
-            >
-              <span className="block relative">
-                <span ref={contactTopTextRef} className="block">
-                  Contact Us
-                </span>
-                <span ref={contactBottomTextRef} className="block absolute top-0 left-0 w-full">
-                  Contact Us
-                </span>
-              </span>
-            </Link>
+            {TOP_LINKS.map((link) => (
+              <Link key={link.href} href={link.href} className={NAV_LINK_CLASS}>
+                {link.label}
+              </Link>
+            ))}
             </nav>
           </div>
-          
+
           {/* Desktop CTA */}
           <div className="hidden md:block">
             <AnimatedButton
@@ -497,7 +152,7 @@ export default function SiteHeader() {
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="flex h-10 w-10 items-center justify-center rounded-lg text-black focus:outline-none md:hidden z-50"
+            className="flex h-10 w-10 items-center justify-center rounded-sm text-foreground focus:outline-none md:hidden z-50"
             aria-label="Toggle menu"
             aria-expanded={isMobileMenuOpen}
           >
@@ -526,23 +181,24 @@ export default function SiteHeader() {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="fixed left-0 right-0 top-[88px] z-40 h-auto max-h-[calc(100vh-88px)] overflow-y-auto bg-[#f5f5f5] md:hidden">
+        <div className="m-drop absolute left-0 right-0 top-full z-40 h-auto max-h-[calc(100vh-88px)] overflow-y-auto border-b border-line bg-card md:hidden">
           <nav className="mx-auto max-w-6xl px-4 py-6 space-y-4">
             {/* Mobile Reviews Dropdown */}
             <div className="space-y-2">
               <button
                 type="button"
                 onClick={() => setIsReviewsOpen(!isReviewsOpen)}
-                className="flex w-full items-center justify-between rounded-lg px-4 py-3 text-base font-semibold text-black"
+                aria-expanded={isReviewsOpen}
+                className="flex w-full items-center justify-between rounded-md px-4 py-3 text-base font-semibold text-foreground"
               >
                 Reviews
                 <ChevronDown
-                  className={`h-5 w-5 transition-transform ${isReviewsOpen ? 'rotate-180' : ''}`}
+                  className={`h-5 w-5 transition-transform duration-200 ${isReviewsOpen ? 'rotate-180' : ''}`}
                 />
               </button>
               {isReviewsOpen && (
-                <div className="ml-4 space-y-1 border-l-2 border-gray-200 pl-4">
-                  <p className="px-4 py-1 text-xs font-semibold uppercase tracking-wide text-neutral-500">
+                <div className="m-drop ml-4 space-y-1 border-l-2 border-line pl-4">
+                  <p className="px-4 py-1 text-xs font-semibold uppercase tracking-normal text-muted">
                     Brand
                   </p>
                   {BRAND_REVIEW_LINKS.map((link) => (
@@ -550,12 +206,12 @@ export default function SiteHeader() {
                       key={link.href}
                       href={link.href}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="block rounded-lg px-4 py-2 text-sm font-semibold text-black"
+                      className="block rounded-md px-4 py-2 text-sm font-semibold text-foreground"
                     >
                       {link.label}
                     </Link>
                   ))}
-                  <p className="mt-2 px-4 py-1 text-xs font-semibold uppercase tracking-wide text-neutral-500">
+                  <p className="mt-2 px-4 py-1 text-xs font-semibold uppercase tracking-normal text-muted">
                     Categories
                   </p>
                   {CATEGORY_REVIEW_LINKS.map((link) => (
@@ -563,7 +219,7 @@ export default function SiteHeader() {
                       key={link.href}
                       href={link.href}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="block rounded-lg px-4 py-2 text-sm font-semibold text-black"
+                      className="block rounded-md px-4 py-2 text-sm font-semibold text-foreground"
                     >
                       {link.label}
                     </Link>
@@ -572,30 +228,17 @@ export default function SiteHeader() {
               )}
             </div>
 
-            {/* Mobile Guides link */}
-            <Link
-              href="/guides"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="block rounded-lg px-4 py-3 text-base font-semibold text-black"
-            >
-              Guides
-            </Link>
-
             {/* Mobile Links */}
-            <Link
-              href="/about"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="block rounded-lg px-4 py-3 text-base font-semibold text-black"
-            >
-              About Us
-            </Link>
-            <Link
-              href="/contact"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="block rounded-lg px-4 py-3 text-base font-semibold text-black"
-            >
-              Contact Us
-            </Link>
+            {TOP_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="block rounded-md px-4 py-3 text-base font-semibold text-foreground"
+              >
+                {link.label}
+              </Link>
+            ))}
             <AnimatedButton
               href="/contact"
               onClick={() => setIsMobileMenuOpen(false)}
@@ -610,4 +253,3 @@ export default function SiteHeader() {
     </header>
   );
 }
-

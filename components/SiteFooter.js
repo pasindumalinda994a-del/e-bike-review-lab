@@ -29,7 +29,7 @@ export default function SiteFooter() {
   );
 
   return (
-    <footer className=" bg-white ">
+    <footer className="surface-dark border-t border-line bg-background">
       {/* Top section */}
       <div className="mx-auto flex max-w-[1440px] flex-col gap-10 px-4 py-10 sm:px-6 sm:py-12 md:flex-row md:items-start md:justify-between md:px-12 lg:px-16">
         {/* Brand + description + CTA */}
@@ -40,10 +40,10 @@ export default function SiteFooter() {
               alt="EBikeReviewLab"
               width={190}
               height={60}
-              className="h-12 w-auto sm:h-14 md:h-16"
+              className="h-12 w-auto brightness-0 invert sm:h-14 md:h-16"
             />
           </Link>
-          <p className="text-sm leading-relaxed text-black sm:text-base">
+          <p className="text-sm leading-relaxed text-muted sm:text-base">
             EBikeReviewLab is a participant in various affiliate partner programs
             with e-bike manufacturers and retailers, including Aventon, Ride1Up,
             Rad Power Bikes, Blix, and others. These affiliate programs are designed
@@ -60,15 +60,15 @@ export default function SiteFooter() {
           </AnimatedButton>
         </div>
         {/* Link columns */}
-        <div className="flex w-full flex-col gap-8 text-sm text-black sm:flex-row sm:justify-end md:w-auto md:gap-16">
+        <div className="flex w-full flex-col gap-8 text-sm text-foreground sm:flex-row sm:justify-end md:w-auto md:gap-16">
           <div>
-            <p className="text-xs font-semibold tracking-[0.2em] text-black sm:text-sm">
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted sm:text-sm">
               Reviews by Brand
             </p>
             <ul className="mt-3 space-y-2.5 sm:mt-4">
               {featuredBrands.map((brand) => (
                 <li key={brand.href}>
-                  <Link href={brand.href} className="transition-colors ">
+                  <Link href={brand.href} className="transition-colors hover:text-link hover:underline">
                     {brand.label}
                   </Link>
                 </li>
@@ -76,7 +76,7 @@ export default function SiteFooter() {
             </ul>
           </div>
           <div>
-            <p className="text-xs font-semibold tracking-[0.2em] text-black sm:text-sm">
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted sm:text-sm">
               Reviews by Categories
             </p>
             <ul className="mt-3 space-y-2.5 sm:mt-4">
@@ -84,7 +84,7 @@ export default function SiteFooter() {
                 <li key={category.slug}>
                   <Link
                     href={`/${category.slug}`}
-                    className="transition-colors "
+                    className="transition-colors hover:text-link hover:underline"
                   >
                     {category.name}
                   </Link>
@@ -93,14 +93,14 @@ export default function SiteFooter() {
             </ul>
           </div>
           <div>
-            <p className="text-xs font-semibold tracking-[0.2em] text-black sm:text-sm">
+            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-muted sm:text-sm">
               Company
             </p>
-            <ul className="mt-3 space-y-2.5 sm:mt-4 text-black">
+            <ul className="mt-3 space-y-2.5 sm:mt-4 text-foreground">
               <li>
                 <Link
                   href="/about"
-                  className="transition-colors "
+                  className="transition-colors hover:text-link hover:underline"
                 >
                   About Us
                 </Link>
@@ -108,7 +108,7 @@ export default function SiteFooter() {
               <li>
                 <Link
                   href="/contact"
-                  className="transition-colors 0"
+                  className="transition-colors hover:text-link hover:underline"
                 >
                   Contact
                 </Link>
@@ -116,7 +116,7 @@ export default function SiteFooter() {
               <li>
                 <Link
                   href="/privacy"
-                  className="transition-colors hover:text-neutral-900"
+                  className="transition-colors hover:text-link hover:underline"
                 >
                   Privacy Policy
                 </Link>
@@ -124,7 +124,7 @@ export default function SiteFooter() {
               <li>
                 <Link
                   href="/terms"
-                  className="transition-colors hover:text-neutral-900"
+                  className="transition-colors hover:text-link hover:underline"
                 >
                   Terms &amp; Conditions
                 </Link>
@@ -135,12 +135,12 @@ export default function SiteFooter() {
       </div>
 
       {/* Bottom bar */}
-      <div className="border-t border-neutral-200">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-neutral-500 sm:flex-row sm:px-6 sm:py-6 sm:text-sm md:px-12 lg:px-16">
+      <div className="border-t border-line">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-muted sm:flex-row sm:px-6 sm:py-6 sm:text-sm md:px-12 lg:px-16">
           <p className="order-2 text-center sm:order-1 sm:text-left">
             © {currentYear} EBikeReviewLab. All rights reserved.
           </p>
-          <p className="order-1 text-[10px] text-neutral-400 sm:order-2 sm:text-xs">
+          <p className="order-1 text-[10px] text-muted sm:order-2 sm:text-xs">
             Curated with care to keep riders informed and ready for the next
             charge.
           </p>

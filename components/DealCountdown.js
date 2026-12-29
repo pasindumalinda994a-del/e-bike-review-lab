@@ -65,7 +65,7 @@ export default function DealCountdown({
 
   return (
     <section
-      className="overflow-hidden rounded-xl bg-gradient-to-r from-[#0C1412] to-[#1a1a2e] p-4 shadow-lg sm:p-5"
+      className="overflow-hidden rounded-md bg-foreground p-4  sm:p-5"
       aria-label="Deal countdown"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -105,7 +105,7 @@ export default function DealCountdown({
                 label={unit.label}
                 valueClassName="text-white"
                 labelClassName="text-white/70"
-                containerClassName="border border-white/20 bg-white/15"
+                containerClassName="border border-white/20 bg-card/15"
               />
             ))}
           </div>

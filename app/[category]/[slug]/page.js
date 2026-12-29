@@ -102,10 +102,10 @@ export default async function CategoryPostPage({ params }) {
   }
 
   return (
-    <main>
+    <div>
       <JsonLdSchema data={articleSchema} />
       {articleContent}
       <HomeNewsletter />
-    </main>
+    </div>
   );
 }

@@ -1,8 +1,8 @@
-import Link from "next/link";
 import Image from "next/image";
 import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import SidebarContent from "@/components/SidebarContent";
+import ArticleBreadcrumb from "@/components/articles/ArticleBreadcrumb";
 import {
   informationalMdxComponents,
   RelatedGuides,
@@ -57,51 +57,24 @@ export default async function InformationalMdxArticle({
       <header className="pt-12 pb-2 sm:pt-16 sm:pb-4 lg:pt-20 lg:pb-4">
         <div className="space-y-6">
           <div className="max-w-4xl">
-            <nav className="mb-6 sm:mb-8" aria-label="Breadcrumb">
-              <ol className="flex items-center gap-2 text-sm text-[#666666]">
-                <li>
-                  <Link
-                    href="/"
-                    className="transition-colors hover:text-[#0C1412]"
-                  >
-                    Home
-                  </Link>
-                </li>
-                {post.categorySlug && post.category && (
-                  <>
-                    <li className="text-[#999999]">/</li>
-                    <li>
-                      <Link
-                        href={`/${post.categorySlug}`}
-                        className="transition-colors hover:text-[#0C1412]"
-                      >
-                        {post.category}
-                      </Link>
-                    </li>
-                  </>
-                )}
-                {headline && (
-                  <>
-                    <li className="text-[#999999]">/</li>
-                    <li
-                      className="font-medium text-[#0C1412]"
-                      aria-current="page"
-                    >
-                      {headline}
-                    </li>
-                  </>
-                )}
-              </ol>
-            </nav>
+            <ArticleBreadcrumb
+              items={[
+                { href: "/", label: "Home" },
+                post.categorySlug && post.category
+                  ? { href: `/${post.categorySlug}`, label: post.category }
+                  : null,
+                headline ? { label: headline } : null,
+              ]}
+            />
 
             {headline && (
-              <h1 className="text-left text-3xl font-bold leading-[1.2] tracking-[-0.02em] text-[#0C1412] sm:text-3xl md:text-4xl lg:text-5xl">
+              <h1 className="text-left text-3xl font-bold leading-[1.15] tracking-[-0.02em] text-foreground sm:text-4xl">
                 {headline}
               </h1>
             )}
 
             {post.metaDescription && (
-              <p className="mt-4 text-left text-base leading-normal tracking-wide text-black sm:mt-5 sm:text-base">
+              <p className="mt-4 text-left text-[1.125rem] leading-[1.7] text-foreground sm:mt-5">
                 {post.metaDescription}
               </p>
             )}
@@ -118,13 +91,13 @@ export default async function InformationalMdxArticle({
                 quality={75}
               />
             </div>
-            <span className="text-sm font-medium text-[#0C1412] sm:text-base">
+            <span className="text-sm font-medium text-foreground sm:text-base">
               @ebikereviewlab
             </span>
           </div>
 
           {articleHeroImage && (
-            <figure className="relative mt-4 overflow-hidden rounded-2xl sm:mt-6">
+            <figure className="relative mt-4 overflow-hidden rounded-md sm:mt-6">
               <div className="aspect-[21/9] w-full">
                 <Image
                   src={articleHeroImage}
@@ -147,7 +120,7 @@ export default async function InformationalMdxArticle({
           {(post.category || publishedDate || post.publishedAt) && (
             <div className="mt-4 flex flex-wrap items-center gap-4 sm:mt-6">
               {post.category && (
-                <span className="inline-flex items-center justify-center rounded-lg bg-black px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white">
+                <span className="inline-flex items-center justify-center rounded-sm bg-graphite px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-accent">
                   {post.category}
                 </span>
               )}
@@ -162,7 +135,7 @@ export default async function InformationalMdxArticle({
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="h-5 w-5 text-[#0C1412]"
+                    className="h-5 w-5 text-foreground"
                     aria-hidden="true"
                   >
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
@@ -172,7 +145,7 @@ export default async function InformationalMdxArticle({
                   </svg>
                   <time
                     dateTime={dateObj ? dateObj.toISOString() : undefined}
-                    className="text-sm font-medium text-[#0C1412]"
+                    className="text-sm font-medium text-foreground"
                   >
                     {formattedDate}
                   </time>
@@ -192,7 +165,7 @@ export default async function InformationalMdxArticle({
           )}
         </div>
 
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
           <SidebarContent />
         </div>
       </div>

@@ -39,23 +39,23 @@ export default function NewsletterPage({ searchParams }) {
   };
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-16 text-[#0C1412] md:px-0">
+    <div className="mx-auto w-full max-w-3xl px-6 py-16 text-foreground md:px-0">
       <JsonLdSchema data={subscribeSchema} />
       <header className="space-y-4">
-        <p className="text-sm font-semibold uppercase tracking-[0.35em] text-[#3e3ce7]">
+        <p className="text-sm font-semibold uppercase tracking-[0.08em] text-link">
           Insider Brief
         </p>
-        <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
+        <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
           Stay in the Loop Between Reviews
         </h1>
-        <p className="text-base leading-relaxed text-[#0C1412]/75 md:text-lg">
+        <p className="text-base leading-relaxed text-foreground/75 md:text-lg">
           One thoughtful email each week with the data that did not make it into
           our long-form guides—pricing intel, upgrade alerts, and real-world
           reliability notes from ongoing tests.
         </p>
       </header>
 
-      <section className="mt-10 space-y-6 rounded-3xl border border-[#3e3ce7]/20 bg-white p-10 shadow-[0_20px_40px_rgba(12,20,18,0.35)]">
+      <section className="mt-10 space-y-6 rounded-md border border-line bg-card p-8 sm:p-10">
         <form action="/newsletter/subscribe" method="post" className="space-y-4">
           <label htmlFor="insider-email" className="sr-only">
             Email address
@@ -66,17 +66,17 @@ export default function NewsletterPage({ searchParams }) {
             type="email"
             required
             placeholder="you@outdoorhq.com"
-            className="w-full rounded-2xl border border-[#3e3ce7]/30 px-5 py-4 text-base text-[#0C1412] placeholder:text-[#0C1412]/40 focus:border-[#3e3ce7] focus:outline-none focus:ring-2 focus:ring-[#3e3ce7]/30"
+            className="w-full rounded-sm border border-line bg-background px-5 py-4 text-base text-foreground placeholder:text-muted transition-colors focus:border-focus focus:outline-none"
           />
           <button
             type="submit"
-            className="inline-flex w-full items-center justify-center rounded-xl bg-[#3e3ce7] px-6 py-4 text-sm font-semibold uppercase tracking-wide text-white transition hover:bg-[#3e3ce7]/90"
+            className="btn-primary inline-flex w-full items-center justify-center px-6 py-3 text-sm"
           >
             Subscribe
           </button>
         </form>
 
-        <div className="space-y-2 text-sm leading-relaxed text-[#0C1412]/75">
+        <div className="space-y-2 text-sm leading-relaxed text-foreground/75">
           <p>What to expect:</p>
           <ul className="list-inside list-disc space-y-1">
             <li>Early looks at the electric bikes we are currently testing.</li>
@@ -88,17 +88,17 @@ export default function NewsletterPage({ searchParams }) {
         {statusMessage ? (
           <p
             role="status"
-            className={`rounded-2xl px-4 py-3 text-sm font-medium ${
+            className={`m-fade rounded-md px-4 py-3 text-sm font-medium ${
               status === 'success'
-                ? 'bg-emerald-50 text-emerald-800'
-                : 'bg-rose-50 text-rose-700'
+                ? 'bg-accent-tint text-link'
+                : 'border border-error/30 bg-card text-error'
             }`}
           >
             {statusMessage}
           </p>
         ) : null}
       </section>
-    </main>
+    </div>
   );
 }
 

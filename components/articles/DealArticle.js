@@ -1,15 +1,16 @@
-import Link from "next/link";
 import Image from "next/image";
 import AnimatedButton from "@/components/AnimatedButton";
 import DealCountdown from "@/components/DealCountdown";
 import SidebarContent from "@/components/SidebarContent";
 import { getReviewLinkForDeal } from "@/lib/review-links";
+import ArticleBreadcrumb from "@/components/articles/ArticleBreadcrumb";
+import RelatedLinks from "@/components/articles/RelatedLinks";
 
 function DealBadge({ badge }) {
   if (!badge) return null;
 
   return (
-    <div className="absolute left-0 top-0 z-10 rounded-br-xl bg-gradient-to-r from-[#0C1412]/95 to-[#1a1a2e]/95 px-3 py-1.5 shadow-lg backdrop-blur-sm sm:px-4 sm:py-2">
+    <div className="absolute left-0 top-0 z-10 rounded-br-md bg-foreground px-3 py-1.5   sm:px-4 sm:py-2">
       <span className="text-xs font-semibold text-white sm:text-sm">{badge}</span>
     </div>
   );
@@ -38,7 +39,7 @@ function formatSavings(dealPrice, originalPrice) {
 function LimitedStockChip({ compact = false }) {
   return (
     <span
-      className={`rounded-md bg-black text-white shadow-sm font-normal ${
+      className={`rounded-md bg-foreground text-white  font-normal ${
         compact ? "inline-block w-fit px-2 py-0.5 text-xs" : "inline-flex items-center px-3 py-1 text-xs sm:px-3.5 sm:py-1.5 sm:text-sm"
       }`}
     >
@@ -65,7 +66,7 @@ function getPromoLabels(deal) {
 
 const PROMO_LABEL_STYLES = {
   percent:
-    "bg-gradient-to-r from-emerald-500 to-green-600 text-white shadow-sm",
+    "bg-accent-tint text-link ring-1 ring-inset ring-link/20",
 };
 
 function PromoLabel({ text, variant }) {
@@ -104,7 +105,7 @@ function DealSummaryBox({ deal }) {
   if (!hasPricing) return null;
 
   return (
-    <div className="space-y-3 rounded-lg bg-white p-3.5 sm:space-y-4 sm:p-4">
+    <div className="space-y-3 rounded-md bg-card p-3.5 sm:space-y-4 sm:p-4">
       {(promoLabels.length > 0 || deal.limitedStock) && (
         <DealPromoLabels deal={deal} />
       )}
@@ -113,15 +114,15 @@ function DealSummaryBox({ deal }) {
         <div className="space-y-1 text-left">
           {deal.dealPrice ? (
             <>
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-emerald-700 sm:text-xs">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-link sm:text-xs">
                 Today&apos;s Price
               </p>
-              <p className="text-base font-semibold text-[#0C1412] tracking-wide sm:text-lg">
-                <span className="text-xl font-bold text-emerald-700 sm:text-2xl">
+              <p className="text-base font-semibold text-foreground tracking-normal sm:text-lg">
+                <span className="text-xl font-bold text-link sm:text-2xl">
                   {deal.dealPrice}
                 </span>
                 {deal.originalPrice && (
-                  <span className="ml-3 text-base font-normal text-[#666666] line-through sm:text-lg">
+                  <span className="ml-3 text-base font-normal text-muted line-through sm:text-lg">
                     {deal.originalPrice}
                   </span>
                 )}
@@ -129,10 +130,10 @@ function DealSummaryBox({ deal }) {
             </>
           ) : isBonusOnly && deal.originalPrice ? (
             <>
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#3e3ce7] sm:text-xs">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-link sm:text-xs">
                 Full Price — Free Bonuses
               </p>
-              <p className="text-base font-semibold text-[#0C1412] tracking-wide sm:text-lg">
+              <p className="text-base font-semibold text-foreground tracking-normal sm:text-lg">
                 <span className="text-xl font-bold sm:text-2xl">{deal.originalPrice}</span>
               </p>
             </>
@@ -141,7 +142,7 @@ function DealSummaryBox({ deal }) {
       )}
 
       {deal.offer && (
-        <div className="space-y-2 border-t border-[#0C1412]/10 pt-3 sm:pt-4">
+        <div className="space-y-2 border-t border-foreground/10 pt-3 sm:pt-4">
           <div className="flex items-center gap-2.5">
             <Image
               src="/icons/gift.svg"
@@ -151,11 +152,11 @@ function DealSummaryBox({ deal }) {
               className="h-[22px] w-[22px] shrink-0"
               aria-hidden="true"
             />
-            <h4 className="text-base font-semibold text-[#0C1412] sm:text-lg">
+            <h4 className="text-base font-semibold text-foreground sm:text-lg">
               Free Gift
             </h4>
           </div>
-          <p className="text-sm leading-normal text-[#1f2937] tracking-wide text-left sm:text-base">
+          <p className="text-sm leading-normal text-foreground tracking-normal text-left sm:text-base">
             {deal.offer}
           </p>
         </div>
@@ -168,17 +169,17 @@ function DealKeyDetails({ details }) {
   if (!details?.length) return null;
 
   return (
-    <div className="rounded-lg bg-white p-3.5 sm:p-4">
+    <div className="rounded-md bg-card p-3.5 sm:p-4">
       <ul className="grid grid-cols-2 gap-3 sm:gap-4">
         {details.map((item, index) => {
           if (!item?.value && !item?.label) return null;
           return (
             <li key={index} className="space-y-0.5 text-left">
               {item.value && (
-                <p className="text-base font-bold text-[#0C1412] sm:text-lg">{item.value}</p>
+                <p className="text-base font-bold text-foreground sm:text-lg">{item.value}</p>
               )}
               {item.label && (
-                <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#666666] sm:text-xs">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-muted sm:text-xs">
                   {item.label}
                 </p>
               )}
@@ -198,44 +199,45 @@ function DealsTable({ deals, ctaLabel, title = "All Deals at a Glance" }) {
       <div className="max-w-4xl">
         <h2
           id="deals-table"
-          className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-[#0C1412] sm:text-3xl text-left"
+          className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-3xl text-left"
         >
           {title}
         </h2>
-        <div className="mt-4 sm:mt-5 overflow-x-auto rounded-lg border border-[#0C1412]/10">
-          <table className="min-w-full bg-white">
+        <p className="table-scroll-hint">Swipe to see savings and deal links</p>
+        <div className="table-scroll mt-4 sm:mt-5 rounded-md border border-line">
+          <table className="min-w-[640px] w-full bg-card">
             <caption className="sr-only">
               Summary of all e-bike deals and discounts on this page
             </caption>
-            <thead className="bg-gradient-to-r from-[#0C1412] to-[#1a1a2e]">
+            <thead className="surface-dark bg-background">
               <tr>
                 <th
                   scope="col"
-                  className="py-3 px-4 text-left text-xs font-semibold uppercase tracking-wide text-white/90 sm:py-4 sm:px-6 sm:text-sm"
+                  className="py-3 px-4 text-left text-xs font-semibold uppercase tracking-normal text-foreground sm:py-4 sm:px-6 sm:text-sm"
                 >
                   Bike
                 </th>
                 <th
                   scope="col"
-                  className="py-3 px-4 text-left text-xs font-semibold uppercase tracking-wide text-white/90 sm:py-4 sm:px-6 sm:text-sm"
+                  className="py-3 px-4 text-left text-xs font-semibold uppercase tracking-normal text-foreground sm:py-4 sm:px-6 sm:text-sm"
                 >
                   Price
                 </th>
                 <th
                   scope="col"
-                  className="min-w-[9.5rem] w-[22%] py-3 px-4 text-left text-xs font-semibold uppercase tracking-wide text-white/90 sm:min-w-[11rem] sm:py-4 sm:px-6 sm:text-sm"
+                  className="min-w-[9.5rem] w-[22%] py-3 px-4 text-left text-xs font-semibold uppercase tracking-normal text-foreground sm:min-w-[11rem] sm:py-4 sm:px-6 sm:text-sm"
                 >
                   Total Savings
                 </th>
                 <th
                   scope="col"
-                  className="hidden py-3 px-4 text-left text-xs font-semibold uppercase tracking-wide text-white/90 sm:table-cell sm:py-4 sm:px-6 sm:text-sm"
+                  className="hidden py-3 px-4 text-left text-xs font-semibold uppercase tracking-normal text-foreground lg:table-cell sm:py-4 sm:px-6 sm:text-sm"
                 >
                   Free Gift
                 </th>
                 <th
                   scope="col"
-                  className="py-3 px-4 text-center text-xs font-semibold uppercase tracking-wide text-white/90 sm:py-4 sm:px-6 sm:text-sm"
+                  className="py-3 px-4 text-center text-xs font-semibold uppercase tracking-normal text-foreground sm:py-4 sm:px-6 sm:text-sm"
                 >
                   Action
                 </th>
@@ -249,18 +251,18 @@ function DealsTable({ deals, ctaLabel, title = "All Deals at a Glance" }) {
                 return (
                   <tr
                     key={deal.id ?? deal.name}
-                    className="border-t border-[#0C1412]/10 transition-colors hover:bg-[#3e3ce7]/5"
+                    className="border-t border-line transition-colors hover:bg-background"
                   >
                     <td className="py-3 px-4 sm:py-4 sm:px-6">
                       {deal.id ? (
                         <a
                           href={`#${deal.id}`}
-                          className="text-base font-semibold text-[#0C1412] transition-colors hover:text-[#3e3ce7] sm:text-lg"
+                          className="text-base font-semibold text-foreground transition-colors hover:text-link sm:text-lg"
                         >
                           {deal.name}
                         </a>
                       ) : (
-                        <span className="text-base font-semibold text-[#0C1412] sm:text-lg">
+                        <span className="text-base font-semibold text-foreground sm:text-lg">
                           {deal.name}
                         </span>
                       )}
@@ -271,16 +273,16 @@ function DealsTable({ deals, ctaLabel, title = "All Deals at a Glance" }) {
                           {(deal.dealPrice || deal.originalPrice) && (
                             <div className="flex flex-col gap-0.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-2">
                               {deal.dealPrice ? (
-                                <span className="text-base font-semibold text-emerald-700 sm:text-lg">
+                                <span className="text-base font-semibold text-link sm:text-lg">
                                   {deal.dealPrice}
                                 </span>
                               ) : isBonusOnly && deal.originalPrice ? (
-                                <span className="text-base font-semibold text-[#0C1412] sm:text-lg">
+                                <span className="text-base font-semibold text-foreground sm:text-lg">
                                   {deal.originalPrice}
                                 </span>
                               ) : null}
                               {deal.dealPrice && deal.originalPrice ? (
-                                <span className="text-sm text-[#666666] line-through sm:text-base">
+                                <span className="text-sm text-muted line-through sm:text-base">
                                   {deal.originalPrice}
                                 </span>
                               ) : null}
@@ -289,14 +291,14 @@ function DealsTable({ deals, ctaLabel, title = "All Deals at a Glance" }) {
                           {deal.limitedStock && <LimitedStockChip compact />}
                         </div>
                       ) : (
-                        <span className="text-sm text-[#666666]">—</span>
+                        <span className="text-sm text-muted">—</span>
                       )}
                     </td>
                     <td className="min-w-[9.5rem] w-[22%] py-3 px-4 sm:min-w-[11rem] sm:py-4 sm:px-6">
                       {deal.totalSavings || getPromoLabels(deal).length > 0 ? (
                         <div className="flex flex-col items-start gap-1.5">
                           {deal.totalSavings && (
-                            <span className="whitespace-nowrap text-base font-semibold text-emerald-700 sm:text-lg">
+                            <span className="whitespace-nowrap text-base font-semibold text-link sm:text-lg">
                               {deal.totalSavings}
                             </span>
                           )}
@@ -305,14 +307,14 @@ function DealsTable({ deals, ctaLabel, title = "All Deals at a Glance" }) {
                           )}
                         </div>
                       ) : (
-                        <span className="text-sm text-[#666666]">—</span>
+                        <span className="text-sm text-muted">—</span>
                       )}
                     </td>
-                    <td className="hidden py-3 px-4 sm:table-cell sm:py-4 sm:px-6">
+                    <td className="hidden py-3 px-4 lg:table-cell sm:py-4 sm:px-6">
                       {deal.offer ? (
-                        <span className="line-clamp-2 text-sm text-[#666666]">{deal.offer}</span>
+                        <span className="line-clamp-2 text-sm text-muted">{deal.offer}</span>
                       ) : (
-                        <span className="text-sm text-[#666666]">—</span>
+                        <span className="text-sm text-muted">—</span>
                       )}
                     </td>
                     <td className="py-3 px-4 text-center sm:py-4 sm:px-6">
@@ -321,14 +323,14 @@ function DealsTable({ deals, ctaLabel, title = "All Deals at a Glance" }) {
                           href={deal.affiliateLink}
                           external
                           rel="sponsored nofollow noopener"
-                          className="text-xs sm:text-sm"
+                          className="whitespace-nowrap px-3.5 py-2 text-xs sm:text-sm"
                         >
                           {ctaLabel}
                         </AnimatedButton>
                       ) : deal.id ? (
                         <a
                           href={`#${deal.id}`}
-                          className="text-sm font-semibold text-[#3e3ce7] transition-colors hover:text-[#3e3ce7]/80"
+                          className="text-sm font-semibold text-link transition-colors hover:text-link-hover"
                         >
                           Read review
                         </a>
@@ -349,12 +351,12 @@ function ProsConsList({ items }) {
   if (!items?.length) return null;
 
   return (
-    <div className="rounded-xl bg-white p-6 sm:p-7">
+    <div className="rounded-md bg-card p-6 sm:p-7">
       <ul className="space-y-3.5">
         {items.map((item, index) => (
           <li key={index} className="flex items-start gap-3.5">
-            <span className="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-black" />
-            <span className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+            <span className="mt-2 h-2 w-2 flex-shrink-0 rounded-full bg-foreground" />
+            <span className="text-[1.125rem] leading-[1.7] text-foreground text-left">
               {item}
             </span>
           </li>
@@ -375,16 +377,16 @@ function DealCard({ deal, index, ctaLabel }) {
   const reviewLink = getReviewLinkForDeal(deal);
 
   return (
-    <article id={deal.id} className="scroll-mt-24 pb-16 sm:pb-20 md:pb-24">
+    <article id={deal.id} className="pb-16 sm:pb-20 md:pb-24">
       <header className="mb-6 max-w-4xl space-y-4 sm:mb-8">
-        <h2 className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-[#0C1412] sm:text-3xl text-left">
+        <h2 className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-3xl text-left">
           {deal.name}
         </h2>
       </header>
 
       {deal.imageUrl && (
         <div className="mb-8 max-w-4xl sm:mb-12">
-          <div className="relative w-full overflow-hidden rounded-lg aspect-[16/9]">
+          <div className="relative w-full overflow-hidden rounded-md aspect-[16/9]">
             <DealBadge badge={deal.badge} />
             <Image
               src={deal.imageUrl}
@@ -396,7 +398,6 @@ function DealCard({ deal, index, ctaLabel }) {
               loading={index === 0 ? undefined : "lazy"}
               quality={index === 0 ? 75 : 70}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0C1412]/10 via-transparent to-transparent" />
           </div>
         </div>
       )}
@@ -457,7 +458,7 @@ function DealCard({ deal, index, ctaLabel }) {
                 {descriptionParagraphs.map((paragraph, paragraphIndex) => (
                   <p
                     key={paragraphIndex}
-                    className="text-base leading-normal text-black sm:text-base tracking-wide text-left"
+                    className="text-[1.125rem] leading-[1.7] text-foreground text-left"
                   >
                     {paragraph}
                   </p>
@@ -467,7 +468,7 @@ function DealCard({ deal, index, ctaLabel }) {
 
             {deal.pros?.length > 0 && (
               <div className="space-y-4">
-                <h3 className="text-xl font-semibold leading-[1.3] tracking-[-0.01em] text-[#0C1412] sm:text-2xl text-left">
+                <h3 className="text-xl font-semibold leading-[1.3] tracking-[-0.01em] text-foreground sm:text-2xl text-left">
                   Pros
                 </h3>
                 <ProsConsList items={deal.pros} />
@@ -476,7 +477,7 @@ function DealCard({ deal, index, ctaLabel }) {
 
             {deal.cons?.length > 0 && (
               <div className="space-y-4">
-                <h3 className="text-xl font-semibold leading-[1.3] tracking-[-0.01em] text-[#0C1412] sm:text-2xl text-left">
+                <h3 className="text-xl font-semibold leading-[1.3] tracking-[-0.01em] text-foreground sm:text-2xl text-left">
                   Cons
                 </h3>
                 <ProsConsList items={deal.cons} />
@@ -521,45 +522,24 @@ export default function DealArticle({ post, publishedDate }) {
       <header className="pt-12 pb-2 sm:pt-16 sm:pb-4 lg:pt-20 lg:pb-4">
         <div className="space-y-6">
           <div className="max-w-4xl">
-            <nav className="mb-6 sm:mb-8" aria-label="Breadcrumb">
-              <ol className="flex items-center gap-2 text-sm text-[#666666]">
-                <li>
-                  <Link href="/" className="transition-colors hover:text-[#0C1412]">
-                    Home
-                  </Link>
-                </li>
-                {post.categorySlug && post.category && (
-                  <>
-                    <li className="text-[#999999]">/</li>
-                    <li>
-                      <Link
-                        href={`/${post.categorySlug}`}
-                        className="transition-colors hover:text-[#0C1412]"
-                      >
-                        {post.category}
-                      </Link>
-                    </li>
-                  </>
-                )}
-                {post.h1 && (
-                  <>
-                    <li className="text-[#999999]">/</li>
-                    <li className="text-[#0C1412] font-medium" aria-current="page">
-                      {post.h1}
-                    </li>
-                  </>
-                )}
-              </ol>
-            </nav>
+            <ArticleBreadcrumb
+              items={[
+                { href: "/", label: "Home" },
+                post.categorySlug && post.category
+                  ? { href: `/${post.categorySlug}`, label: post.category }
+                  : null,
+                post.h1 ? { label: post.h1 } : null,
+              ]}
+            />
 
             {post.h1 && (
-              <h1 className="text-3xl font-bold leading-[1.2] tracking-[-0.02em] text-[#0C1412] sm:text-3xl md:text-4xl lg:text-5xl text-left">
+              <h1 className="text-3xl font-bold leading-[1.15] tracking-[-0.02em] text-foreground sm:text-4xl text-left">
                 {post.h1}
               </h1>
             )}
 
             {post.metaDescription && (
-              <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left mt-4 sm:mt-5">
+              <p className="text-[1.125rem] leading-[1.7] text-foreground text-left mt-4 sm:mt-5">
                 {post.metaDescription}
               </p>
             )}
@@ -586,13 +566,13 @@ export default function DealArticle({ post, publishedDate }) {
                 quality={75}
               />
             </div>
-            <span className="text-sm sm:text-base font-medium text-[#0C1412]">
+            <span className="text-sm sm:text-base font-medium text-foreground">
               @ebikereviewlab
             </span>
           </div>
 
           {post.articleHeroImage && (
-            <figure className="relative overflow-hidden rounded-2xl mt-4 sm:mt-6">
+            <figure className="relative overflow-hidden rounded-md mt-4 sm:mt-6">
               <div className="aspect-[21/9] w-full">
                 <Image
                   src={post.articleHeroImage}
@@ -615,7 +595,7 @@ export default function DealArticle({ post, publishedDate }) {
           {(post.category || publishedDate || post.publishedAt) && (
             <div className="flex flex-wrap items-center gap-4 mt-4 sm:mt-6">
               {post.category && (
-                <span className="inline-flex items-center justify-center px-4 py-2 bg-black text-white text-xs font-semibold tracking-wide uppercase rounded-lg">
+                <span className="inline-flex items-center justify-center px-3 py-1.5 bg-graphite text-accent text-xs font-semibold tracking-[0.08em] uppercase rounded-sm">
                   {post.category}
                 </span>
               )}
@@ -630,7 +610,7 @@ export default function DealArticle({ post, publishedDate }) {
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="h-5 w-5 text-[#0C1412]"
+                    className="h-5 w-5 text-foreground"
                     aria-hidden="true"
                   >
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
@@ -640,7 +620,7 @@ export default function DealArticle({ post, publishedDate }) {
                   </svg>
                   <time
                     dateTime={dateObj ? dateObj.toISOString() : undefined}
-                    className="text-sm font-medium text-[#0C1412]"
+                    className="text-sm font-medium text-foreground"
                   >
                     {formattedDate}
                   </time>
@@ -659,7 +639,7 @@ export default function DealArticle({ post, publishedDate }) {
                 {introductionParagraphs.map((paragraph, index) => (
                   <p
                     key={index}
-                    className="text-base leading-normal text-black sm:text-base tracking-wide text-left"
+                    className="text-[1.125rem] leading-[1.7] text-foreground text-left"
                   >
                     {paragraph}
                   </p>
@@ -670,10 +650,10 @@ export default function DealArticle({ post, publishedDate }) {
 
           {post.affiliateDisclosure && (
             <aside
-              className="max-w-4xl rounded-lg border border-[#e5e5e5] bg-[#f7f7f7] px-4 py-3 sm:px-5 sm:py-4"
+              className="max-w-4xl rounded-md border border-line bg-muted-surface px-4 py-3 sm:px-5 sm:py-4"
               aria-label="Affiliate disclosure"
             >
-              <p className="text-sm leading-relaxed text-[#555555] tracking-wide text-left">
+              <p className="text-sm leading-relaxed text-muted tracking-normal text-left">
                 {post.affiliateDisclosure}
               </p>
             </aside>
@@ -688,7 +668,7 @@ export default function DealArticle({ post, publishedDate }) {
               >
                 <h2
                   id="buyer-guide"
-                  className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-[#0C1412] sm:text-3xl text-left"
+                  className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-3xl text-left"
                 >
                   {post.buyerGuideTitle}
                 </h2>
@@ -696,7 +676,7 @@ export default function DealArticle({ post, publishedDate }) {
                   {post.buyerGuide.map((item, index) => (
                     <li
                       key={index}
-                      className="text-base leading-normal text-black sm:text-base tracking-wide text-left"
+                      className="text-[1.125rem] leading-[1.7] text-foreground text-left"
                     >
                       {item}
                     </li>
@@ -726,61 +706,10 @@ export default function DealArticle({ post, publishedDate }) {
             </section>
           )}
 
-          {post.internalLinks &&
-            Array.isArray(post.internalLinks) &&
-            post.internalLinks.length > 0 &&
-            post.internalLinksTitle && (
-              <section className="space-y-4" aria-labelledby="related-content">
-                <div className="max-w-4xl">
-                  <h2
-                    id="related-content"
-                    className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-[#0C1412] sm:text-3xl text-left"
-                  >
-                    {post.internalLinksTitle}
-                  </h2>
-                  <nav aria-label="Related articles">
-                    <ul className="space-y-3 mt-4">
-                      {post.internalLinks.map((link, index) => (
-                        <li key={index}>
-                          <Link
-                            href={link.url}
-                            className="group flex items-start gap-3 pt-4 transition-all"
-                          >
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#3e3ce7] transition-colors group-hover:text-[#3e3ce7]/80"
-                              aria-hidden="true"
-                            >
-                              <path d="M5 12h14" />
-                              <path d="M12 5l7 7-7 7" />
-                            </svg>
-                            <div className="flex-1">
-                              <span className="font-semibold text-[#0C1412] transition-colors group-hover:text-[#3e3ce7]">
-                                {link.text}
-                              </span>
-                              {link.description && (
-                                <p className="mt-1 text-base leading-normal text-black sm:text-base tracking-wide text-left">
-                                  {link.description}
-                                </p>
-                              )}
-                            </div>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </nav>
-                </div>
-              </section>
-            )}
+          <RelatedLinks title={post.internalLinksTitle} links={post.internalLinks} />
         </div>
 
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
           <SidebarContent />
         </div>
       </div>

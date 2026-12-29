@@ -18,14 +18,14 @@ export default function BannerImageCarousel({
     <div className={`flex items-center gap-2.5 sm:gap-3 ${className}`}>
       <Link
         href={href}
-        className="group relative min-w-0 flex-1 overflow-hidden rounded-md ring-1 ring-[#3e3ce7]/40 transition-shadow hover:ring-[#3e3ce7]/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3e3ce7]"
+        className="group relative min-w-0 flex-1 overflow-hidden rounded-md ring-1 ring-accent/40 transition-shadow hover:ring-accent/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         aria-label="View current deal promotion"
       >
-        <div className="relative aspect-[468/60] w-full bg-[#0C1412] md:aspect-[728/90]">
+        <div className="relative aspect-[468/60] w-full bg-foreground md:aspect-[728/90]">
           {images.map((image, index) => (
             <div
               key={image.src}
-              className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+              className={`absolute inset-0 transition-opacity duration-[400ms] ease-out ${
                 index === activeIndex
                   ? "opacity-100"
                   : "pointer-events-none opacity-0"
@@ -58,7 +58,7 @@ export default function BannerImageCarousel({
 
       {images.length > 1 ? (
         <div
-          className="flex shrink-0 flex-col items-center justify-center gap-1.5 rounded-full bg-white/5 px-1 py-2"
+          className="flex shrink-0 flex-col items-center justify-center gap-1.5 rounded-full bg-card/5 px-1 py-2"
           aria-label="Promo banner slides"
         >
           {images.map((image, index) => (
@@ -68,10 +68,10 @@ export default function BannerImageCarousel({
               aria-label={`Show promo slide ${index + 1} of ${images.length}`}
               aria-current={index === activeIndex ? "true" : undefined}
               onClick={() => onSelect?.(index)}
-              className={`rounded-full transition-all duration-300 ${
+              className={`rounded-full transition-all duration-[220ms] ${
                 index === activeIndex
-                  ? "h-5 w-1.5 bg-[#3e3ce7] shadow-[0_0_8px_rgba(62,60,231,0.6)]"
-                  : "h-1.5 w-1.5 bg-white/30 hover:bg-white/55"
+                  ? "h-5 w-1.5 bg-accent "
+                  : "h-1.5 w-1.5 bg-card/30 hover:bg-card/55"
               }`}
             />
           ))}

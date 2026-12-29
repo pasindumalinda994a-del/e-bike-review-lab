@@ -43,7 +43,7 @@ export default function DealsSidebarBanner({ activeDeals = [] }) {
     <section
       role="region"
       aria-label="Active deals promotion"
-      className="overflow-hidden rounded-lg border border-[#3e3ce7]/30 bg-gradient-to-br from-[#0C1412] to-[#1a1a2e] text-white shadow-sm"
+      className="on-dark overflow-hidden rounded-md border border-line bg-foreground text-white"
       onMouseEnter={handlePauseEnter}
       onMouseLeave={handlePauseLeave}
       onFocusCapture={handlePauseEnter}
@@ -55,7 +55,7 @@ export default function DealsSidebarBanner({ activeDeals = [] }) {
             type="button"
             onClick={handleDismiss}
             aria-label="Dismiss deals banner"
-            className="absolute right-2 top-2 z-10 rounded-md bg-black/40 p-1 text-white/80 backdrop-blur-sm transition-colors hover:bg-black/60 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3e3ce7]"
+            className="absolute right-2 top-2 z-10 rounded-md bg-foreground/40 p-1 text-white/80  transition-colors hover:bg-foreground/60 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
@@ -75,7 +75,7 @@ export default function DealsSidebarBanner({ activeDeals = [] }) {
               type="button"
               onClick={handleDismiss}
               aria-label="Dismiss deals banner"
-              className="shrink-0 rounded-md p-1 text-white/70 transition-colors hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3e3ce7]"
+              className="shrink-0 rounded-md p-1 text-white/70 transition-colors hover:bg-card/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -83,19 +83,19 @@ export default function DealsSidebarBanner({ activeDeals = [] }) {
         ) : null}
 
         <div
-          className={`transition-opacity duration-300 ${
+          className={`transition-opacity duration-[220ms] ${
             isFading ? "opacity-0" : "opacity-100"
           }`}
         >
           <Link
             href={currentDeal.href}
-            className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3e3ce7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0C1412]"
+            className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-foreground"
           >
-            <p className="text-sm font-semibold leading-snug text-white group-hover:text-[#a5a4ff]">
+            <p className="text-sm font-semibold leading-snug text-white group-hover:text-white group-hover:underline">
               {currentDeal.headline}
             </p>
             {currentDeal.teaser ? (
-              <p className="mt-1 text-xs font-medium text-emerald-300">
+              <p className="mt-1 text-xs font-medium text-accent">
                 {currentDeal.teaser}
               </p>
             ) : null}
@@ -103,7 +103,7 @@ export default function DealsSidebarBanner({ activeDeals = [] }) {
         </div>
 
         <div
-          className={`space-y-3 transition-opacity duration-300 ${
+          className={`space-y-3 transition-opacity duration-[220ms] ${
             isFading ? "opacity-0" : "opacity-100"
           }`}
         >
@@ -122,7 +122,7 @@ export default function DealsSidebarBanner({ activeDeals = [] }) {
 
           <AnimatedButton
             href={currentDeal.href}
-            className="w-full justify-center bg-gradient-to-r from-emerald-500 to-green-600 px-4 py-2 text-sm text-white shadow-sm transition-all hover:brightness-110"
+            className="w-full justify-center"
           >
             View Deal
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

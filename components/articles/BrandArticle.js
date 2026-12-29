@@ -1,7 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
 import SidebarContent from "@/components/SidebarContent";
 import AnimatedButton from "@/components/AnimatedButton";
+import ArticleBreadcrumb from "@/components/articles/ArticleBreadcrumb";
+import ArticleFaq from "@/components/articles/ArticleFaq";
 
 export default function BrandArticle({ post, publishedDate }) {
   if (!post) return null;
@@ -118,45 +119,24 @@ export default function BrandArticle({ post, publishedDate }) {
       <header className="pt-12 pb-2 sm:pt-16 sm:pb-4 lg:pt-20 lg:pb-4">
         <div className="space-y-6">
           <div className="max-w-4xl">
-            <nav className="mb-6 sm:mb-8" aria-label="Breadcrumb">
-              <ol className="flex items-center gap-2 text-sm text-[#666666]">
-                <li>
-                  <Link href="/" className="transition-colors hover:text-[#0C1412]">
-                    Home
-                  </Link>
-                </li>
-                {post.categorySlug && post.category && (
-                  <>
-                    <li className="text-[#999999]">/</li>
-                    <li>
-                      <Link
-                        href={`/${post.categorySlug}`}
-                        className="transition-colors hover:text-[#0C1412]"
-                      >
-                        {post.category}
-                      </Link>
-                    </li>
-                  </>
-                )}
-                {headline && (
-                  <>
-                    <li className="text-[#999999]">/</li>
-                    <li className="text-[#0C1412] font-medium" aria-current="page">
-                      {headline}
-                    </li>
-                  </>
-                )}
-              </ol>
-            </nav>
+            <ArticleBreadcrumb
+              items={[
+                { href: "/", label: "Home" },
+                post.categorySlug && post.category
+                  ? { href: `/${post.categorySlug}`, label: post.category }
+                  : null,
+                headline ? { label: headline } : null,
+              ]}
+            />
 
             {headline && (
-              <h1 className="text-2xl font-bold leading-[1.2] tracking-[-0.02em] text-[#0C1412] sm:text-3xl md:text-4xl lg:text-5xl text-left">
+              <h1 className="text-3xl font-bold leading-[1.15] tracking-[-0.02em] text-foreground sm:text-4xl text-left">
                 {headline}
               </h1>
             )}
 
             {post.metaDescription && (
-              <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left mt-4 sm:mt-5">
+              <p className="text-[1.125rem] leading-[1.7] text-foreground text-left mt-4 sm:mt-5">
                 {post.metaDescription}
               </p>
             )}
@@ -173,13 +153,13 @@ export default function BrandArticle({ post, publishedDate }) {
                 quality={75}
               />
             </div>
-            <span className="text-sm sm:text-base font-medium text-[#0C1412]">
+            <span className="text-sm sm:text-base font-medium text-foreground">
               @ebikereviewlab
             </span>
           </div>
 
           {articleHeroImage && (
-            <figure className="relative overflow-hidden rounded-2xl mt-6 sm:mt-8">
+            <figure className="relative overflow-hidden rounded-md mt-6 sm:mt-8">
               <div className="aspect-[21/9] w-full">
                 <Image
                   src={articleHeroImage}
@@ -197,14 +177,14 @@ export default function BrandArticle({ post, publishedDate }) {
           {(post.category || publishedDate || post.publishedAt) && (
             <div className="flex flex-wrap items-center gap-4 mt-4 sm:mt-6">
               {post.category && (
-                <span className="inline-flex items-center justify-center px-4 py-2 bg-black text-white text-xs font-semibold tracking-wide uppercase rounded-lg">
+                <span className="inline-flex items-center justify-center px-3 py-1.5 bg-graphite text-accent text-xs font-semibold tracking-[0.08em] uppercase rounded-sm">
                   {post.category}
                 </span>
               )}
               {(publishedDate || post.publishedAt) && (
                 <time
                   dateTime={dateObj ? dateObj.toISOString() : undefined}
-                  className="text-sm font-medium text-[#0C1412]"
+                  className="text-sm font-medium text-foreground"
                 >
                   {formattedDate}
                 </time>
@@ -228,7 +208,7 @@ export default function BrandArticle({ post, publishedDate }) {
             {renderParagraphs(quickSummaryParagraphs)}
             {(summaryRatingMatrix.metrics?.length || summaryRatingMatrix.overallRating) && (
               <div className="pt-2">
-                <h3 className="mb-4 text-xl font-semibold leading-[1.3] tracking-[-0.01em] text-[#0C1412] sm:text-2xl text-left">
+                <h3 className="mb-4 text-xl font-semibold leading-[1.3] tracking-[-0.01em] text-foreground sm:text-2xl text-left">
                   {summaryRatingMatrix.heading || "Rating Matrix"}
                 </h3>
                 <div className="grid gap-4 lg:grid-cols-12">
@@ -297,7 +277,7 @@ export default function BrandArticle({ post, publishedDate }) {
                 keySpecifications.components?.length,
             )}
           >
-            <div className="rounded-lg bg-white p-6 sm:p-8 space-y-8">
+            <div className="rounded-md bg-card p-6 sm:p-8 space-y-8">
               <SpecsGroup
                 heading="Motor & Battery"
                 iconSrc="/icons/battery.svg"
@@ -512,7 +492,7 @@ export default function BrandArticle({ post, publishedDate }) {
             {Array.isArray(alternativesToConsider.comparisons) &&
               alternativesToConsider.comparisons.map((item, index) => (
                 <div key={index} className="space-y-4">
-                  <h3 className="text-xl font-semibold text-[#0C1412]">
+                  <h3 className="text-xl font-semibold text-foreground">
                     {item.modelComparison}
                   </h3>
                   <div className="grid gap-6 md:grid-cols-2">
@@ -530,7 +510,7 @@ export default function BrandArticle({ post, publishedDate }) {
                     !item.leftPoints &&
                     !item.rightPoints &&
                     item.whyChooseOneOverTheOther && (
-                      <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+                      <p className="text-[1.125rem] leading-[1.7] text-foreground text-left">
                         {renderMarkdownBold(item.whyChooseOneOverTheOther)}
                       </p>
                     )}
@@ -545,7 +525,7 @@ export default function BrandArticle({ post, publishedDate }) {
           >
             {renderParagraphs(finalVerdict.summary)}
             {finalVerdict.recommendation && (
-              <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left font-semibold">
+              <p className="text-[1.125rem] leading-[1.7] text-foreground text-left font-semibold">
                 {renderMarkdownBold(finalVerdict.recommendation)}
               </p>
             )}
@@ -576,76 +556,23 @@ export default function BrandArticle({ post, publishedDate }) {
             )}
           </BrandSection>
 
-          {post.faqTitle && Array.isArray(post.faq) && post.faq.length > 0 && (
-            <section className="space-y-8 py-12" aria-labelledby="faq-heading">
-              <header className="max-w-4xl space-y-3">
-                <h2
-                  id="faq-heading"
-                  className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-[#0C1412] sm:text-3xl text-left"
-                >
-                  {post.faqTitle}
-                </h2>
-              </header>
-              <div className="max-w-4xl space-y-3">
-                {post.faq.map((item, index) => {
-                  const question = item.question ?? `FAQ ${index + 1}`;
-                  const answer = item.answer ?? "";
-                  const summaryId = `faq-summary-${index}`;
-                  const contentId = `faq-panel-${index}`;
-
-                  return (
-                    <details key={index} className="group rounded-lg bg-white p-5 sm:p-6">
-                      <summary
-                        id={summaryId}
-                        className="flex cursor-pointer items-center justify-between gap-4 text-left text-base font-semibold text-[#111827] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3e3ce7] focus-visible:ring-offset-2 sm:text-lg"
-                      >
-                        <span>{question}</span>
-                        <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg border border-[#e5e7eb] text-[#6b7280] transition-all group-open:rotate-45 group-open:border-[#3e3ce7] group-open:text-[#3e3ce7]">
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2.5"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="h-5 w-5"
-                            aria-hidden="true"
-                          >
-                            <path d="M12 5v14" />
-                            <path d="M5 12h14" />
-                          </svg>
-                        </span>
-                      </summary>
-                      {answer && (
-                        <div
-                          id={contentId}
-                          role="region"
-                          aria-labelledby={summaryId}
-                          className="mt-4 space-y-4 pt-4"
-                        >
-                          {Array.isArray(answer) ? (
-                            answer.map((paragraph, pIndex) => (
-                              <p
-                                key={pIndex}
-                                className="text-base leading-normal text-black sm:text-base tracking-wide text-left"
-                              >
-                                {renderMarkdownBold(paragraph)}
-                              </p>
-                            ))
-                          ) : (
-                            <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
-                              {renderMarkdownBold(answer)}
-                            </p>
-                          )}
-                        </div>
-                      )}
-                    </details>
-                  );
-                })}
-              </div>
-            </section>
-          )}
+          <ArticleFaq
+            title={post.faqTitle}
+            items={post.faq}
+            renderAnswer={(answer) =>
+              Array.isArray(answer) ? (
+                answer.map((paragraph, pIndex) => (
+                  <p key={pIndex} className="text-left text-[1.125rem] leading-[1.7] text-foreground">
+                    {renderMarkdownBold(paragraph)}
+                  </p>
+                ))
+              ) : (
+                <p className="text-left text-[1.125rem] leading-[1.7] text-foreground">
+                  {renderMarkdownBold(answer)}
+                </p>
+              )
+            }
+          />
 
           <BrandSection
             id="video-review"
@@ -653,7 +580,7 @@ export default function BrandArticle({ post, publishedDate }) {
             show={Boolean(videoReview.embedUrl || videoReview.description)}
           >
             {videoReview.embedUrl && (
-              <div className="overflow-hidden rounded-xl bg-black">
+              <div className="overflow-hidden rounded-md bg-foreground">
                 <iframe
                   title={videoReview.title || "Brand review video"}
                   src={videoReview.embedUrl}
@@ -666,14 +593,14 @@ export default function BrandArticle({ post, publishedDate }) {
               </div>
             )}
             {videoReview.description && (
-              <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+              <p className="text-[1.125rem] leading-[1.7] text-foreground text-left">
                 {renderMarkdownBold(videoReview.description)}
               </p>
             )}
           </BrandSection>
         </div>
 
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
           <SidebarContent />
         </div>
       </div>
@@ -688,7 +615,7 @@ function BrandSection({ id, title, show, children }) {
       <div className="max-w-4xl space-y-4">
         <h2
           id={id}
-          className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-[#0C1412] sm:text-3xl text-left"
+          className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-3xl text-left"
         >
           {title}
         </h2>
@@ -702,8 +629,8 @@ function H3Paragraph({ title, content }) {
   if (!content) return null;
   return (
     <div className="space-y-2">
-      <h3 className="text-xl font-semibold text-[#0C1412]">{title}</h3>
-      <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+      <h3 className="text-xl font-semibold text-foreground">{title}</h3>
+      <p className="text-[1.125rem] leading-[1.7] text-foreground text-left">
         {renderMarkdownBold(content)}
       </p>
     </div>
@@ -714,15 +641,15 @@ function SummaryListCard({ title, items, asH3 = false }) {
   if (!Array.isArray(items) || items.length === 0) return null;
   const HeadingTag = asH3 ? "h3" : "p";
   return (
-    <div className="rounded-lg bg-white p-6 sm:p-7">
-      <HeadingTag className="mb-3 text-lg font-semibold text-[#0C1412]">
+    <div className="rounded-md bg-card p-6 sm:p-7">
+      <HeadingTag className="mb-3 text-lg font-semibold text-foreground">
         {title}
       </HeadingTag>
       <ul className="space-y-2 text-left">
         {items.map((item, index) => (
           <li
             key={index}
-            className="text-base leading-normal text-black sm:text-base tracking-wide relative pl-6 before:absolute before:left-0 before:top-[0.6em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-black before:content-['']"
+            className="text-base leading-normal text-foreground sm:text-base tracking-normal relative pl-6 before:absolute before:left-0 before:top-[0.6em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-foreground before:content-['']"
           >
             {renderMarkdownBold(item)}
           </li>
@@ -735,15 +662,15 @@ function SummaryListCard({ title, items, asH3 = false }) {
 function ComparisonChoiceCard({ title, points }) {
   if (!Array.isArray(points) || points.length === 0) return null;
   return (
-    <div className="rounded-lg bg-white p-6 sm:p-7">
-      <h4 className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-[#0C1412] text-left">
+    <div className="rounded-md bg-card p-6 sm:p-7">
+      <h4 className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-foreground text-left">
         {title}
       </h4>
       <ul className="space-y-3 text-left">
         {points.map((text, index) => (
           <li
             key={index}
-            className="text-base leading-normal text-black sm:text-base tracking-wide relative pl-6 before:absolute before:left-0 before:top-[0.6em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-black before:content-['']"
+            className="text-base leading-normal text-foreground sm:text-base tracking-normal relative pl-6 before:absolute before:left-0 before:top-[0.6em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-foreground before:content-['']"
           >
             {renderMarkdownBold(text)}
           </li>
@@ -768,21 +695,21 @@ function SpecsGroup({ heading, iconSrc, rows }) {
             aria-hidden="true"
           />
         )}
-        <h3 className="text-xl font-semibold leading-[1.3] tracking-[-0.01em] text-[#0C1412] sm:text-2xl text-left">
+        <h3 className="text-xl font-semibold leading-[1.3] tracking-[-0.01em] text-foreground sm:text-2xl text-left">
           {heading}
         </h3>
       </div>
-      <dl className="grid gap-4 text-sm text-[#111827] sm:grid-cols-2 sm:text-base">
+      <dl className="grid gap-4 text-sm text-foreground sm:grid-cols-2 sm:text-base">
         {rows.map((row, index) => {
           if (!row?.label && !row?.value) return null;
           return (
             <div key={index} className="space-y-1">
               {row.label && (
-                <dt className="text-xs font-semibold uppercase tracking-[0.15em] text-[#6b7280]">
+                <dt className="text-xs font-semibold uppercase tracking-[0.15em] text-muted">
                   {row.label}
                 </dt>
               )}
-              {row.value && <dd className="font-medium text-[#111827]">{row.value}</dd>}
+              {row.value && <dd className="font-medium text-foreground">{row.value}</dd>}
             </div>
           );
         })}
@@ -797,13 +724,13 @@ function SectionImage({ imageData, fallbackAlt, headingAsParagraph = false }) {
     <div className="space-y-4">
       {imageData.heading &&
         (headingAsParagraph ? (
-          <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+          <p className="text-[1.125rem] leading-[1.7] text-foreground text-left">
             {renderMarkdownBold(imageData.heading)}
           </p>
         ) : (
-          <h3 className="text-xl font-semibold text-[#0C1412]">{imageData.heading}</h3>
+          <h3 className="text-xl font-semibold text-foreground">{imageData.heading}</h3>
         ))}
-      <figure className="relative overflow-hidden rounded-lg">
+      <figure className="relative overflow-hidden rounded-md">
         <div className="aspect-[16/9] w-full relative">
           <Image
             src={imageData.image}
@@ -821,7 +748,7 @@ function SectionImage({ imageData, fallbackAlt, headingAsParagraph = false }) {
         )}
       </figure>
       {imageData.description && (
-        <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+        <p className="text-[1.125rem] leading-[1.7] text-foreground text-left">
           {renderMarkdownBold(imageData.description)}
         </p>
       )}
@@ -832,12 +759,12 @@ function SectionImage({ imageData, fallbackAlt, headingAsParagraph = false }) {
 function SummaryRatingMatrix({ metrics }) {
   if (!Array.isArray(metrics) || metrics.length === 0) return null;
   return (
-    <div className="space-y-3 rounded-lg bg-white p-5 sm:p-6">
-      <div className="flex items-center justify-between border-b border-[#e5e7eb] pb-3">
-        <p className="text-sm font-semibold uppercase tracking-[0.12em] text-[#6b7280] sm:text-xs">
+    <div className="space-y-3 rounded-md bg-card p-5 sm:p-6">
+      <div className="flex items-center justify-between border-b border-line pb-3">
+        <p className="text-sm font-semibold uppercase tracking-[0.12em] text-muted sm:text-xs">
           Rating Metric
         </p>
-        <p className="text-sm font-semibold uppercase tracking-[0.12em] text-[#6b7280] sm:text-xs">
+        <p className="text-sm font-semibold uppercase tracking-[0.12em] text-muted sm:text-xs">
           Our Rating
         </p>
       </div>
@@ -848,17 +775,17 @@ function SummaryRatingMatrix({ metrics }) {
           return (
             <div key={index} className="grid grid-cols-[1fr_auto] items-center gap-3">
               <div className="space-y-1.5">
-                <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+                <p className="text-[1.125rem] leading-[1.7] text-foreground text-left">
                   {metric?.category}
                 </p>
-                <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-[#d1d5db]">
+                <div className="m-charge-track relative h-2.5 w-full overflow-hidden rounded-full bg-graphite p-0.5">
                   <div
-                    className="h-full rounded-full bg-[#0C1412] transition-all duration-500"
+                    className="m-charge h-full rounded-full bg-accent"
                     style={{ width: `${percentage}%` }}
                   />
                 </div>
               </div>
-              <p className="text-base font-semibold text-[#0C1412]">
+              <p className="text-base font-semibold text-foreground">
                 {Number.isFinite(rating) ? rating.toFixed(1) : "-"}
               </p>
             </div>
@@ -872,13 +799,13 @@ function SummaryRatingMatrix({ metrics }) {
 function OverallRatingCard({ label, value, note }) {
   if (!value) return null;
   return (
-    <div className="rounded-lg bg-white p-5 sm:p-6 text-left">
-      <p className="text-sm font-semibold uppercase tracking-[0.12em] text-[#6b7280]">
+    <div className="rounded-md bg-card p-5 sm:p-6 text-left">
+      <p className="text-sm font-semibold uppercase tracking-[0.12em] text-muted">
         {label}
       </p>
-      <p className="mt-2 text-4xl font-bold leading-none text-[#0C1412]">{value}</p>
+      <p className="mt-2 text-4xl font-bold leading-none text-foreground">{value}</p>
       {note && (
-        <p className="mt-3 text-sm leading-normal text-black sm:text-base tracking-wide text-left">
+        <p className="mt-3 text-sm leading-normal text-foreground sm:text-base tracking-normal text-left">
           {renderMarkdownBold(note)}
         </p>
       )}
@@ -901,7 +828,7 @@ function renderParagraphs(value) {
     return value.map((paragraph, index) => (
       <p
         key={index}
-        className="text-base leading-normal text-black sm:text-base tracking-wide text-left"
+        className="text-[1.125rem] leading-[1.7] text-foreground text-left"
       >
         {renderMarkdownBold(paragraph)}
       </p>
@@ -909,7 +836,7 @@ function renderParagraphs(value) {
   }
   if (typeof value === "string" && value.trim().length) {
     return (
-      <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+      <p className="text-[1.125rem] leading-[1.7] text-foreground text-left">
         {renderMarkdownBold(value)}
       </p>
     );
@@ -920,14 +847,14 @@ function renderParagraphs(value) {
 function renderLabeledParagraph(label, value) {
   if (Array.isArray(value) && value.length > 0) {
     return (
-      <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+      <p className="text-[1.125rem] leading-[1.7] text-foreground text-left">
         <strong>{label}:</strong> {value.join(", ")}
       </p>
     );
   }
   if (typeof value === "string" && value.trim().length > 0) {
     return (
-      <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+      <p className="text-[1.125rem] leading-[1.7] text-foreground text-left">
         <strong>{label}:</strong> {renderMarkdownBold(value)}
       </p>
     );

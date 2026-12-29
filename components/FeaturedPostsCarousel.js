@@ -41,8 +41,6 @@ export default function FeaturedPostsCarousel({ posts = [] }) {
     return post?.cardImage ?? post?.heroImage ?? "/default-og.png";
   };
 
-  // Get current post to display
-  const currentPost = posts[currentSlide];
 
   // Format date and author similar to Hero.js
   const formatDateAndAuthor = (post) => {
@@ -53,33 +51,37 @@ export default function FeaturedPostsCarousel({ posts = [] }) {
     return dateStr ? `${dateStr}${authorStr}` : authorStr || "";
   };
 
-  if (!currentPost) {
-    return null;
-  }
-
   return (
     <div className="flex flex-col">
-      {/* Featured Post Card */}
-      <article className="mb-4 overflow-hidden rounded-lg bg-white">
+      {/* Featured Post Cards, stacked so slides crossfade */}
+      <div className="mb-4 grid">
+      {posts.map((currentPost, index) => currentPost && (
+      <article
+        key={`${currentPost.slug}-${index}`}
+        className="m-slide"
+        data-active={index === currentSlide}
+        aria-hidden={index !== currentSlide}
+      >
         <Link
           href={`/${currentPost.categorySlug}/${currentPost.slug}`}
-          className="block"
+          tabIndex={index !== currentSlide ? -1 : undefined}
+          className="m-card block rounded-md"
         >
           {/* Image Container */}
-          <div className="relative aspect-[4/3] w-full overflow-hidden">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-t-md">
             <Image
               src={getCardImage(currentPost)}
               alt={currentPost.title || currentPost.h1 || "Featured post"}
               fill
               sizes="(min-width: 1024px) 300px, 100vw"
-              className="object-cover transition-transform hover:scale-105"
+              className="m-zoom object-cover"
               quality={75}
             />
 
             {/* Category Tag */}
             {currentPost.category && (
-              <div className="absolute left-3 top-3 rounded-md bg-white px-2.5 py-1">
-                <span className="text-[10px] font-bold uppercase tracking-wide text-black">
+              <div className="absolute left-3 top-3 rounded-md bg-card px-2.5 py-1">
+                <span className="text-[10px] font-bold uppercase tracking-normal text-foreground">
                   {currentPost.category}
                 </span>
               </div>
@@ -87,14 +89,14 @@ export default function FeaturedPostsCarousel({ posts = [] }) {
 
             {/* Sponsored Tag */}
             {currentPost.sponsored && (
-              <div className="absolute right-3 top-3 flex items-center gap-1.5 rounded-md bg-[#3e3ce7] px-2.5 py-1">
+              <div className="absolute right-3 top-3 flex items-center gap-1.5 rounded-md bg-accent px-2.5 py-1">
                 <svg
                   width="12"
                   height="12"
                   viewBox="0 0 24 24"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
-                  className="text-white"
+                  className="text-accent-foreground"
                 >
                   <circle
                     cx="12"
@@ -111,7 +113,7 @@ export default function FeaturedPostsCarousel({ posts = [] }) {
                     fill="none"
                   />
                 </svg>
-                <span className="text-[10px] font-semibold text-white">
+                <span className="text-[10px] font-semibold text-accent-foreground">
                   Sponsored
                 </span>
               </div>
@@ -122,20 +124,22 @@ export default function FeaturedPostsCarousel({ posts = [] }) {
           <div className="pt-4">
             {/* Date and Author */}
             {formatDateAndAuthor(currentPost) && (
-              <div className="mb-2 text-xs font-medium text-gray-600">
+              <div className="mb-2 text-xs font-medium text-muted">
                 {formatDateAndAuthor(currentPost)}
               </div>
             )}
 
             {/* Title */}
             {(currentPost.title || currentPost.h1) && (
-              <h4 className="text-base font-bold leading-tight text-black line-clamp-2">
+              <h4 className="m-title text-base font-bold leading-tight text-foreground line-clamp-2">
                 {currentPost.title || currentPost.h1}
               </h4>
             )}
           </div>
         </Link>
       </article>
+      ))}
+      </div>
 
       {/* Pagination Dots */}
       {posts.length > 1 && (
@@ -143,12 +147,10 @@ export default function FeaturedPostsCarousel({ posts = [] }) {
           {posts.map((_, index) => (
             <button
               key={index}
+              type="button"
               onClick={() => setCurrentSlide(index)}
-              className={`h-2 w-2 rounded-full transition-colors ${
-                index === currentSlide
-                  ? "bg-gray-800"
-                  : "bg-gray-300 hover:bg-gray-400"
-              }`}
+              className="m-dot"
+              aria-current={index === currentSlide ? "true" : undefined}
               aria-label={`Go to slide ${index + 1}`}
             />
           ))}

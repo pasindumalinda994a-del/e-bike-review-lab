@@ -1,6 +1,7 @@
 "use client";
 
 import AnimatedButton from '@/components/AnimatedButton';
+import { getModelName } from '@/lib/split-model-name';
 
 /**
  * Renders star rating display.
@@ -33,7 +34,7 @@ function StarRating({ rating }) {
       {[...Array(fullStars)].map((_, i) => (
         <svg
           key={`full-${i}`}
-          className="h-4 w-4 fill-amber-400 text-amber-400"
+            className="h-4 w-4 fill-graphite text-graphite"
           viewBox="0 0 20 20"
           aria-hidden="true"
         >
@@ -43,14 +44,14 @@ function StarRating({ rating }) {
       {hasHalfStar && (
         <div className="relative h-4 w-4">
           <svg
-            className="absolute h-4 w-4 fill-gray-300 text-gray-300"
+            className="absolute h-4 w-4 fill-line text-line"
             viewBox="0 0 20 20"
             aria-hidden="true"
           >
             <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
           </svg>
           <svg
-            className="absolute h-4 w-4 fill-amber-400 text-amber-400"
+            className="absolute h-4 w-4 fill-graphite text-graphite"
             viewBox="0 0 20 20"
             style={{ clipPath: 'inset(0 50% 0 0)' }}
             aria-hidden="true"
@@ -62,14 +63,14 @@ function StarRating({ rating }) {
       {[...Array(emptyStars)].map((_, i) => (
         <svg
           key={`empty-${i}`}
-          className="h-4 w-4 fill-gray-300 text-gray-300"
+          className="h-4 w-4 fill-line text-line"
           viewBox="0 0 20 20"
           aria-hidden="true"
         >
           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
         </svg>
       ))}
-      <span className="ml-1 text-sm font-medium text-[#1f2937] sm:text-base">{numericRating.toFixed(1)}</span>
+      <span className="ml-1 text-sm font-medium text-foreground sm:text-base">{numericRating.toFixed(1)}</span>
     </div>
   );
 }
@@ -111,7 +112,7 @@ export default function ComparisonTable({ products, comparison }) {
   if (Array.isArray(products)) {
     products.forEach((product) => {
       // Extract model name from product name (before " - ")
-      const modelName = product.name?.split(' - ')[0] || '';
+      const modelName = getModelName(product.name);
       if (modelName) {
         productMap.set(modelName, product);
       }
@@ -121,44 +122,45 @@ export default function ComparisonTable({ products, comparison }) {
   return (
     <section className="my-8 sm:my-12" aria-labelledby="comparison-table">
       <div className="max-w-4xl">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <h2 id="comparison-table" className="text-2xl font-bold text-[#0C1412] sm:text-3xl text-left">
+        <div className="flex flex-col gap-3">
+          <h2 id="comparison-table" className="text-2xl font-bold text-foreground sm:text-3xl text-left">
             {comparisonTitle}
           </h2>
           {comparisonDescription && (
-            <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+            <p className="text-[1.125rem] leading-[1.7] text-muted text-left">
               {comparisonDescription}
             </p>
           )}
         </div>
-        <div className="mt-4 sm:mt-5 overflow-x-auto rounded-lg">
-        <table className="min-w-full bg-white">
+        <p className="table-scroll-hint">Swipe to see price and product links</p>
+        <div className="table-scroll mt-4 sm:mt-5 rounded-md border border-line">
+        <table className="min-w-[640px] w-full bg-card">
           <caption className="sr-only">
             {comparisonDescription || `Comparison table: ${comparisonTitle}`}
           </caption>
-          <thead className="bg-gradient-to-r from-[#0C1412] to-[#1a1a2e]">
+          <thead className="surface-dark bg-background">
             <tr>
               <th
                 scope="col"
-                className="py-3 px-4 text-left text-xs font-semibold uppercase tracking-wide text-white/90 sm:py-4 sm:px-6 sm:text-sm"
+                className="py-3 px-4 text-left text-xs font-semibold uppercase tracking-normal text-foreground sm:py-4 sm:px-6 sm:text-sm"
               >
                 Model
               </th>
               <th
                 scope="col"
-                className="py-3 px-4 text-left text-xs font-semibold uppercase tracking-wide text-white/90 sm:py-4 sm:px-6 sm:text-sm"
+                className="py-3 px-4 text-left text-xs font-semibold uppercase tracking-normal text-foreground sm:py-4 sm:px-6 sm:text-sm"
               >
                 Price
               </th>
               <th
                 scope="col"
-                className="py-3 px-4 text-left text-xs font-semibold uppercase tracking-wide text-white/90 sm:py-4 sm:px-6 sm:text-sm"
+                className="py-3 px-4 text-left text-xs font-semibold uppercase tracking-normal text-foreground sm:py-4 sm:px-6 sm:text-sm"
               >
                 Reviews
               </th>
               <th
                 scope="col"
-                className="py-3 px-4 text-center text-xs font-semibold uppercase tracking-wide text-white/90 sm:py-4 sm:px-6 sm:text-sm"
+                className="py-3 px-4 text-center text-xs font-semibold uppercase tracking-normal text-foreground sm:py-4 sm:px-6 sm:text-sm"
               >
                 View Product
               </th>
@@ -171,21 +173,21 @@ export default function ComparisonTable({ products, comparison }) {
               const rating = row.avgRating ?? product?.avgRating ?? null;
 
               return (
-                <tr key={row.model} className="transition-colors hover:bg-[#3e3ce7]/5">
+                <tr key={row.model} className="transition-colors hover:bg-background">
                   <td className="py-3 px-4 sm:py-4 sm:px-6">
-                    <div className="text-base font-semibold text-[#0C1412] sm:text-lg">
+                    <div className="text-base font-semibold text-foreground sm:text-lg">
                       {row.model}
                     </div>
                   </td>
                   <td className="py-3 px-4 sm:py-4 sm:px-6">
-                    <span className="text-base font-semibold text-[#1f2937] sm:text-lg">{row.price}</span>
+                    <span className="text-base font-semibold text-foreground sm:text-lg">{row.price}</span>
                   </td>
                   <td className="py-3 px-4 sm:py-4 sm:px-6">
                     {rating ? (
                       <StarRating rating={rating} />
                     ) : (
                       noRatingText && (
-                        <span className="text-sm font-medium text-[#6b7280] sm:text-base">
+                        <span className="text-sm font-medium text-muted sm:text-base">
                           {noRatingText}
                         </span>
                       )
@@ -197,7 +199,7 @@ export default function ComparisonTable({ products, comparison }) {
                         href={row.affiliateLink}
                         external
                         rel="sponsored nofollow noopener"
-                        className="text-xs sm:text-sm"
+                        className="whitespace-nowrap px-3.5 py-2 text-xs sm:text-sm"
                       >
                         {ctaLabel}
                       </AnimatedButton>

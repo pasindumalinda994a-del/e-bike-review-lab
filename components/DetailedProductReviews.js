@@ -1,8 +1,8 @@
 "use client";
 
 import Image from 'next/image';
-import Link from 'next/link';
 import AnimatedButton from '@/components/AnimatedButton';
+import { getModelName, splitModelName } from '@/lib/split-model-name';
 
 /**
  * Normalizes a value to an array format.
@@ -29,7 +29,7 @@ function ProductBadge({ badge }) {
   if (!badge) return null;
 
   return (
-    <div className="absolute left-0 top-0 z-10 rounded-br-xl bg-gradient-to-r from-[#0C1412]/95 to-[#1a1a2e]/95 px-3 py-1.5 shadow-lg backdrop-blur-sm sm:px-4 sm:py-2">
+    <div className="absolute left-0 top-0 z-10 rounded-br-md bg-foreground px-3 py-1.5   sm:px-4 sm:py-2">
       <span className="text-xs font-semibold text-white sm:text-sm">{badge}</span>
     </div>
   );
@@ -48,7 +48,7 @@ function ProductBadge({ badge }) {
  */
 function CoverImage({ imageUrl, name, badge, isPriority }) {
   return (
-    <div className="relative w-full overflow-hidden rounded-lg aspect-[16/9]">
+    <div className="relative w-full overflow-hidden rounded-md aspect-[16/9]">
       <ProductBadge badge={badge} />
       <Image
         src={imageUrl}
@@ -60,8 +60,6 @@ function CoverImage({ imageUrl, name, badge, isPriority }) {
         loading={isPriority ? undefined : 'lazy'}
         quality={isPriority ? 75 : 70}
       />
-      {/* Subtle gradient overlay for depth */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0C1412]/10 via-transparent to-transparent" />
     </div>
   );
 }
@@ -78,7 +76,7 @@ function CoverImage({ imageUrl, name, badge, isPriority }) {
  */
 function ProductImage({ imageUrl, name, badge, isPriority }) {
   return (
-    <div className="relative aspect-square overflow-hidden rounded-lg border border-[#e5e7eb] bg-white shadow-sm">
+    <div className="relative aspect-square overflow-hidden rounded-md border border-line bg-card ">
       <ProductBadge badge={badge} />
       <Image
         src={imageUrl}
@@ -105,8 +103,8 @@ function ReviewChart({ metrics }) {
   if (!metrics || !Array.isArray(metrics) || metrics.length === 0) return null;
 
   return (
-    <div className="space-y-2.5 rounded-lg bg-white p-3.5 sm:p-4">
-      <h4 className="text-base font-semibold text-[#0C1412] sm:text-lg">Performance Ratings</h4>
+    <div className="space-y-2.5 rounded-md bg-card p-3.5 sm:p-4">
+      <h4 className="text-base font-semibold text-foreground sm:text-lg">Performance Ratings</h4>
       <div className="space-y-3">
         {metrics.map((metric, index) => {
           const { category, rating, weight } = metric;
@@ -116,19 +114,19 @@ function ReviewChart({ metrics }) {
           return (
             <div key={index} className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold text-[#0C1412] sm:text-base">
+                <span className="text-sm font-semibold text-foreground sm:text-base">
                   {category}
                   {weightPercent && (
-                    <span className="ml-2 text-xs font-normal text-[#1f2937] sm:text-sm">
+                    <span className="ml-2 text-xs font-normal text-foreground sm:text-sm">
                       ({weightPercent})
                     </span>
                   )}
                 </span>
-                <span className="text-sm font-semibold text-[#0C1412] sm:text-base">{rating.toFixed(1)}</span>
+                <span className="text-sm font-semibold text-foreground sm:text-base">{rating.toFixed(1)}</span>
               </div>
-              <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-gray-200">
+              <div className="m-charge-track relative h-2.5 w-full overflow-hidden rounded-full bg-graphite p-0.5">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#0C1412] to-[#1a1a2e] transition-all duration-500"
+                  className="m-charge h-full rounded-full bg-accent"
                   style={{ width: `${percentage}%` }}
                 />
               </div>
@@ -183,7 +181,7 @@ function KeyFeaturesTable({ product }) {
   
   // Extract model name (part before " - " in product name)
   const productName = product.name || '';
-  const model = productName.includes(' - ') ? productName.split(' - ')[0].trim() : productName;
+  const model = getModelName(productName) || productName;
   const price = product.badge || '';
 
   // Build specs array
@@ -200,37 +198,37 @@ function KeyFeaturesTable({ product }) {
   if (!specs.length) return null;
 
   return (
-    <div className="overflow-hidden rounded-lg bg-white">
+    <div className="overflow-hidden rounded-md bg-card">
       <table className="min-w-full">
         <caption className="sr-only">
           Key features and specifications for {model}
         </caption>
-        <thead className="bg-black">
+        <thead className="bg-muted-surface">
           <tr>
             <th
               scope="col"
-              className="py-3.5 px-4 text-left text-xs font-semibold uppercase tracking-wide text-white/90 sm:py-4 sm:px-6 sm:text-sm"
+              className="py-3.5 px-4 text-left text-xs font-semibold uppercase tracking-normal text-foreground sm:py-4 sm:px-6 sm:text-sm"
             >
               Feature
             </th>
             <th
               scope="col"
-              className="py-3.5 px-4 text-left text-xs font-semibold uppercase tracking-wide text-white/90 sm:py-4 sm:px-6 sm:text-sm"
+              className="py-3.5 px-4 text-left text-xs font-semibold uppercase tracking-normal text-foreground sm:py-4 sm:px-6 sm:text-sm"
             >
               Details
             </th>
           </tr>
         </thead>
-        <tbody className="bg-white">
+        <tbody className="bg-card">
           {specs.map((spec, index) => (
             <tr
               key={index}
             >
               <td className="py-3.5 px-4 sm:py-4 sm:px-6">
-                <span className="text-sm font-semibold text-[#0C1412] sm:text-base">{spec.label}</span>
+                <span className="text-sm font-semibold text-foreground sm:text-base">{spec.label}</span>
               </td>
               <td className="py-3.5 px-4 sm:py-4 sm:px-6">
-                <span className="text-base leading-[1.75] text-[#1f2937] tracking-[0.01em] sm:text-lg">
+                <span className="text-base leading-[1.75] text-foreground tracking-[0.01em] sm:text-lg">
                   {spec.value}
                 </span>
               </td>
@@ -253,17 +251,17 @@ function KeyFeaturesTable({ product }) {
 function ProsConsSection({ items, type }) {
   if (!items?.length) return null;
 
-  const bulletColor = 'bg-black';
+  const bulletColor = 'bg-foreground';
 
   return (
     <div
-      className={`rounded-xl bg-white p-6 sm:p-7`}
+      className={`rounded-md bg-card p-6 sm:p-7`}
     >
       <ul className="space-y-3.5">
         {items.map((item, index) => (
           <li key={index} className="flex items-start gap-3.5">
             <span className={`mt-2 h-2 w-2 flex-shrink-0 rounded-full ${bulletColor}`} />
-            <span className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+            <span className="text-[1.125rem] leading-[1.7] text-foreground text-left">
               {item}
             </span>
           </li>
@@ -293,26 +291,19 @@ function ProductReviewCard({ product, index, ctaLabel }) {
 
   // Parse product name into two parts (before and after " - " or " – ")
   const productName = product.name || '';
-  let nameParts = [productName, ''];
-
-  // Support both hyphen-minus and en dash separators used in money.js
-  if (productName.includes(' – ')) {
-    nameParts = productName.split(' – ');
-  } else if (productName.includes(' - ')) {
-    nameParts = productName.split(' - ');
-  }
+  const nameParts = splitModelName(productName);
   const productNamePart1 = nameParts[0]?.trim() || '';
   const productNamePart2 = nameParts[1]?.trim() || '';
   const rankPrefix = typeof product.rank === 'number' ? `${product.rank}. ` : '';
 
   return (
-    <article id={product.id} className="scroll-mt-24 pb-16 sm:pb-20 md:pb-24">
+    <article id={product.id} className="pb-16 sm:pb-20 md:pb-24">
       {/* Header Section: Title - constrained width */}
       <header className="max-w-4xl mb-6 space-y-4 sm:mb-8">
         {/* Descriptive Subtitle Badge */}
         {productNamePart2 && (
           <div className="inline-block">
-            <span className="inline-flex items-center gap-2 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-black sm:text-xs sm:px-4 sm:py-2">
+            <span className="inline-flex items-center gap-2 rounded-md bg-card px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.15em] text-foreground sm:text-xs sm:px-4 sm:py-2">
               {productNamePart2}
             </span>
           </div>
@@ -320,11 +311,11 @@ function ProductReviewCard({ product, index, ctaLabel }) {
         {/* SEO: Product Name as H3 - Section heading is H2, products are H3 for proper hierarchy */}
         <h3 className="flex flex-wrap items-baseline gap-2 leading-tight tracking-tight text-left">
           {rankPrefix && (
-            <span className="text-2xl font-bold text-[#0C1412] sm:text-3xl md:text-4xl">
+            <span className="text-2xl font-bold text-foreground sm:text-3xl md:text-4xl">
               {rankPrefix}
             </span>
           )}
-          <span className="text-2xl font-extrabold text-[#0C1412] sm:text-3xl md:text-4xl">
+          <span className="text-2xl font-extrabold text-foreground sm:text-3xl md:text-4xl">
             {productNamePart1}
           </span>
         </h3>
@@ -395,7 +386,7 @@ function ProductReviewCard({ product, index, ctaLabel }) {
             {/* Description */}
             {product.description && (
               <div className="space-y-4">
-                <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+                <p className="text-[1.125rem] leading-[1.7] text-foreground text-left">
                   {product.description}
                 </p>
               </div>
@@ -403,19 +394,19 @@ function ProductReviewCard({ product, index, ctaLabel }) {
 
             {/* Key Features */}
             <div className="space-y-4">
-              <h4 className="text-xl font-bold text-[#0C1412] sm:text-2xl text-left">Key Features</h4>
+              <h4 className="text-xl font-bold text-foreground sm:text-2xl text-left">Key Features</h4>
               <KeyFeaturesTable product={product} />
             </div>
 
             {/* Performance Notes */}
             {performanceNotes.length > 0 && (
               <div className="space-y-4">
-                <h4 className="text-xl font-bold text-[#0C1412] sm:text-2xl text-left">Performance Notes</h4>
+                <h4 className="text-xl font-bold text-foreground sm:text-2xl text-left">Performance Notes</h4>
                 <div className="space-y-4">
                   {performanceNotes.map((note, noteIndex) => (
                     <p
                       key={noteIndex}
-                      className="text-base leading-normal text-black sm:text-base tracking-wide text-left"
+                      className="text-[1.125rem] leading-[1.7] text-foreground text-left"
                     >
                       {note}
                     </p>
@@ -427,8 +418,8 @@ function ProductReviewCard({ product, index, ctaLabel }) {
             {/* Best For */}
             {bestFor && (
               <div className="space-y-4">
-                <h4 className="text-xl font-bold text-[#0C1412] sm:text-2xl text-left">Who It&apos;s Best For</h4>
-                <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+                <h4 className="text-xl font-bold text-foreground sm:text-2xl text-left">Who It&apos;s Best For</h4>
+                <p className="text-[1.125rem] leading-[1.7] text-foreground text-left">
                   {bestFor}
                 </p>
               </div>
@@ -437,11 +428,11 @@ function ProductReviewCard({ product, index, ctaLabel }) {
             {/* Pros and Cons */}
             <div className="space-y-8 pt-4 sm:space-y-10">
               <div className="space-y-4">
-                <h4 className="text-xl font-bold text-[#0C1412] sm:text-2xl text-left">Pros</h4>
+                <h4 className="text-xl font-bold text-foreground sm:text-2xl text-left">Pros</h4>
                 <ProsConsSection items={product.pros} type="pros" />
               </div>
               <div className="space-y-4">
-                <h4 className="text-xl font-bold text-[#0C1412] sm:text-2xl text-left">Cons</h4>
+                <h4 className="text-xl font-bold text-foreground sm:text-2xl text-left">Cons</h4>
                 <ProsConsSection items={product.cons} type="cons" />
               </div>
             </div>
@@ -483,7 +474,7 @@ export default function DetailedProductReviews({
       <header className="max-w-4xl space-y-3 sm:space-y-4">
         <h2
           id="detailed-reviews"
-          className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-[#0C1412] sm:text-3xl text-left"
+          className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-3xl text-left"
         >
           {heading}
         </h2>

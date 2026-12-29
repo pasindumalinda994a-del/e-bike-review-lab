@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import {
   Battery,
   CircleDot,
@@ -18,6 +17,9 @@ import {
 } from "lucide-react";
 import SidebarContent from "@/components/SidebarContent";
 import AnimatedButton from "@/components/AnimatedButton";
+import ArticleBreadcrumb from "@/components/articles/ArticleBreadcrumb";
+import ArticleFaq from "@/components/articles/ArticleFaq";
+import RelatedLinks from "@/components/articles/RelatedLinks";
 
 /**
  * ProductArticle Component
@@ -84,51 +86,27 @@ export default function ProductArticle({ post, publishedDate }) {
           {/* Text content wrapper - constrained width */}
           <div className="max-w-4xl">
             {/* Breadcrumb Navigation */}
-            <nav className="mb-6 sm:mb-8" aria-label="Breadcrumb">
-              <ol className="flex items-center gap-2 text-sm text-[#666666]">
-                <li>
-                  <Link
-                    href="/"
-                    className="transition-colors hover:text-[#0C1412]"
-                  >
-                    Home
-                  </Link>
-                </li>
-                {post.categorySlug && post.category && (
-                  <>
-                    <li className="text-[#999999]">/</li>
-                    <li>
-                      <Link
-                        href={`/${post.categorySlug}`}
-                        className="transition-colors hover:text-[#0C1412]"
-                      >
-                        {post.category}
-                      </Link>
-                    </li>
-                  </>
-                )}
-                {headline && (
-                  <>
-                    <li className="text-[#999999]">/</li>
-                    <li className="text-[#0C1412] font-medium" aria-current="page">
-                      {headline}
-                    </li>
-                  </>
-                )}
-              </ol>
-            </nav>
+            <ArticleBreadcrumb
+              items={[
+                { href: "/", label: "Home" },
+                post.categorySlug && post.category
+                  ? { href: `/${post.categorySlug}`, label: post.category }
+                  : null,
+                headline ? { label: headline } : null,
+              ]}
+            />
 
 
             {/* SEO: H1 - Only ONE per page, different from SEO title, includes keyword variation */}
             {headline && (
-              <h1 className="text-2xl font-bold leading-[1.2] tracking-[-0.02em] text-[#0C1412] sm:text-3xl md:text-4xl lg:text-5xl text-left">
+              <h1 className="text-3xl font-bold leading-[1.15] tracking-[-0.02em] text-foreground sm:text-4xl text-left">
                 {headline}
               </h1>
             )}
 
             {/* Meta Description - Below title */}
             {post.metaDescription && (
-              <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left mt-4 sm:mt-5">
+              <p className="text-[1.125rem] leading-[1.7] text-foreground text-left mt-4 sm:mt-5">
                 {post.metaDescription}
               </p>
             )}
@@ -146,14 +124,14 @@ export default function ProductArticle({ post, publishedDate }) {
                 quality={75}
               />
             </div>
-            <span className="text-sm sm:text-base font-medium text-[#0C1412]">
+            <span className="text-sm sm:text-base font-medium text-foreground">
               @ebikereviewlab
             </span>
           </div>
 
           {/* Hero Image - Main image container below title - Full width */}
           {articleHeroImage && (
-            <figure className="relative overflow-hidden rounded-2xl mt-6 sm:mt-8">
+            <figure className="relative overflow-hidden rounded-md mt-6 sm:mt-8">
               <div className="aspect-[21/9] w-full">
                 <Image
                   src={articleHeroImage}
@@ -168,7 +146,7 @@ export default function ProductArticle({ post, publishedDate }) {
                 />
               </div>
               {badge && (
-                <div className="absolute left-0 top-0 z-10 rounded-br-xl bg-[#0C1412]/95 px-3 py-1.5 shadow-lg backdrop-blur-sm sm:px-4 sm:py-2">
+                <div className="absolute left-0 top-0 z-10 rounded-br-md bg-foreground/95 px-3 py-1.5   sm:px-4 sm:py-2">
                   <span className="text-xs font-semibold text-white sm:text-sm">{badge}</span>
                 </div>
               )}
@@ -183,7 +161,7 @@ export default function ProductArticle({ post, publishedDate }) {
             <div className="flex flex-wrap items-center gap-4 mt-4 sm:mt-6">
               {/* Category Label */}
               {post.category && (
-                <span className="inline-flex items-center justify-center px-4 py-2 bg-black text-white text-xs font-semibold tracking-wide uppercase rounded-lg">
+                <span className="inline-flex items-center justify-center px-3 py-1.5 bg-graphite text-accent text-xs font-semibold tracking-[0.08em] uppercase rounded-sm">
                   {post.category}
                 </span>
               )}
@@ -199,7 +177,7 @@ export default function ProductArticle({ post, publishedDate }) {
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className="h-5 w-5 text-[#0C1412]"
+                    className="h-5 w-5 text-foreground"
                     aria-hidden="true"
                   >
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
@@ -209,7 +187,7 @@ export default function ProductArticle({ post, publishedDate }) {
                   </svg>
                   <time
                     dateTime={dateObj ? dateObj.toISOString() : undefined}
-                    className="text-sm font-medium text-[#0C1412]"
+                    className="text-sm font-medium text-foreground"
                   >
                     {formattedDate}
                   </time>
@@ -226,18 +204,12 @@ export default function ProductArticle({ post, publishedDate }) {
         {/* Left Column - All content sections */}
         <div className="space-y-16 lg:col-span-8">
           {/* Introduction thesis and paragraphs - First section in grid */}
-          {(introduction.thesis || introduction.paragraphs?.length) && (
+          {introduction.thesis && (
             <section className="pt-0 sm:pt-2">
               <div className="max-w-4xl space-y-4">
-                {introduction.thesis && (
-                  <p className="text-base leading-relaxed text-[#0C1412]/80 sm:text-lg text-left font-semibold">
-                    {introduction.thesis}
-                  </p>
-                )}
-                {Array.isArray(introduction.paragraphs) &&
-                  introduction.paragraphs.map((paragraph, index) => (
-                  <p key={index} className="text-base leading-normal text-black sm:text-base tracking-wide text-left">{paragraph}</p>
-                  ))}
+                <p className="text-left text-lg font-semibold leading-relaxed text-foreground sm:text-xl">
+                  {introduction.thesis}
+                </p>
               </div>
             </section>
           )}
@@ -276,7 +248,7 @@ export default function ProductArticle({ post, publishedDate }) {
                 {introduction.heading && (
                   <h2
                     id="introduction-heading"
-                    className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-[#0C1412] sm:text-3xl text-left"
+                    className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-3xl text-left"
                   >
                     {introduction.heading}
                   </h2>
@@ -284,7 +256,7 @@ export default function ProductArticle({ post, publishedDate }) {
                 {Array.isArray(introduction.paragraphs) && introduction.paragraphs.length > 0 && (
                   <div className="space-y-4">
                     {introduction.paragraphs.map((paragraph, index) => (
-                      <p key={index} className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+                      <p key={index} className="text-[1.125rem] leading-[1.7] text-foreground text-left">
                         {renderMarkdownBold(paragraph)}
                       </p>
                     ))}
@@ -301,25 +273,25 @@ export default function ProductArticle({ post, publishedDate }) {
                 {specs.heading && (
                   <h2
                     id="specs-heading"
-                    className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-[#0C1412] sm:text-3xl text-left"
+                    className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-3xl text-left"
                   >
                     {specs.heading || "Specifications & Key Details"}
                   </h2>
                 )}
                 {Array.isArray(specs.items) && specs.items.length > 0 && (
-                  <dl className="grid gap-5 rounded-lg bg-white p-6 sm:grid-cols-2 sm:gap-6 sm:p-8">
+                  <dl className="grid gap-5 rounded-md bg-card p-6 sm:grid-cols-2 sm:gap-6 sm:p-8">
                     {specs.items.map((item, index) => {
                       if (!item?.label && !item?.value) return null;
                       return (
                         <div key={index} className="space-y-2">
                           {item.label && (
-                            <dt className="flex items-center gap-2.5 text-sm font-semibold uppercase tracking-[0.15em] text-[#6b7280] sm:text-base">
+                            <dt className="flex items-center gap-2.5 text-sm font-semibold uppercase tracking-[0.15em] text-muted sm:text-base">
                               <SpecIcon label={item.label} />
                               {item.label}
                             </dt>
                           )}
                           {item.value && (
-                            <dd className="text-md font-medium leading-normal text-[#111827]">
+                            <dd className="text-md font-medium leading-normal text-foreground">
                               {item.value}
                             </dd>
                           )}
@@ -362,11 +334,11 @@ export default function ProductArticle({ post, publishedDate }) {
             <section className="pt-6 sm:pt-8">
               <div className="max-w-4xl space-y-4">
                 {imagePrimary.heading && (
-                  <h3 className="text-xl font-semibold leading-[1.3] tracking-[-0.01em] text-[#0C1412] sm:text-2xl text-left">
+                  <h3 className="text-xl font-semibold leading-[1.3] tracking-[-0.01em] text-foreground sm:text-2xl text-left">
                     {imagePrimary.heading}
                   </h3>
                 )}
-                <figure className="relative overflow-hidden rounded-lg">
+                <figure className="relative overflow-hidden rounded-md">
                   <div className="aspect-[16/9] w-full relative">
                     <Image
                       src={imagePrimary.image}
@@ -384,7 +356,7 @@ export default function ProductArticle({ post, publishedDate }) {
                   )}
                 </figure>
                 {imagePrimary.description && (
-                  <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+                  <p className="text-[1.125rem] leading-[1.7] text-foreground text-left">
                     {imagePrimary.description}
                   </p>
                 )}
@@ -399,7 +371,7 @@ export default function ProductArticle({ post, publishedDate }) {
                 {designAndBuild.heading && (
                   <h2
                     id="design-heading"
-                    className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-[#0C1412] sm:text-3xl text-left"
+                    className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-3xl text-left"
                   >
                     {designAndBuild.heading}
                   </h2>
@@ -407,7 +379,7 @@ export default function ProductArticle({ post, publishedDate }) {
                 {Array.isArray(designAndBuild.paragraphs) && designAndBuild.paragraphs.length > 0 && (
                   <div className="space-y-4">
                     {designAndBuild.paragraphs.map((paragraph, index) => (
-                      <p key={index} className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+                      <p key={index} className="text-[1.125rem] leading-[1.7] text-foreground text-left">
                         {renderMarkdownBold(paragraph)}
                       </p>
                     ))}
@@ -422,11 +394,11 @@ export default function ProductArticle({ post, publishedDate }) {
             <section className="pt-6 sm:pt-8">
               <div className="max-w-4xl space-y-4">
                 {imageTertiary.heading && (
-                  <h3 className="text-xl font-semibold leading-[1.3] tracking-[-0.01em] text-[#0C1412] sm:text-2xl text-left">
+                  <h3 className="text-xl font-semibold leading-[1.3] tracking-[-0.01em] text-foreground sm:text-2xl text-left">
                     {imageTertiary.heading}
                   </h3>
                 )}
-                <figure className="relative overflow-hidden rounded-lg">
+                <figure className="relative overflow-hidden rounded-md">
                   <div className="aspect-[16/9] w-full relative">
                     <Image
                       src={imageTertiary.image}
@@ -444,7 +416,7 @@ export default function ProductArticle({ post, publishedDate }) {
                   )}
                 </figure>
                 {imageTertiary.description && (
-                  <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+                  <p className="text-[1.125rem] leading-[1.7] text-foreground text-left">
                     {imageTertiary.description}
                   </p>
                 )}
@@ -459,7 +431,7 @@ export default function ProductArticle({ post, publishedDate }) {
                 {features.heading && (
                   <h2
                     id="features-heading"
-                    className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-[#0C1412] sm:text-3xl text-left"
+                    className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-3xl text-left"
                   >
                     {features.heading || "Features Breakdown"}
                   </h2>
@@ -469,17 +441,17 @@ export default function ProductArticle({ post, publishedDate }) {
                     {features.groups.map((group, index) => (
                       <div
                         key={group?.title || index}
-                        className="rounded-lg bg-white p-6 sm:p-7"
+                        className="rounded-md bg-card p-6 sm:p-7"
                       >
                         {group?.title && (
-                          <h3 className="mb-3 text-lg font-semibold text-[#0C1412] sm:text-xl text-left">
+                          <h3 className="mb-3 text-lg font-semibold text-foreground sm:text-xl text-left">
                             {group.title}
                           </h3>
                         )}
                         {Array.isArray(group?.bullets) && group.bullets.length > 0 && (
                           <ul className="space-y-2 text-left">
                             {group.bullets.map((bullet, bulletIndex) => (
-                              <li key={bulletIndex} className="text-sm leading-normal text-black sm:text-base tracking-wide relative pl-6 before:absolute before:left-0 before:top-[0.6em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-black before:content-['']">
+                              <li key={bulletIndex} className="text-sm leading-normal text-foreground sm:text-base tracking-normal relative pl-6 before:absolute before:left-0 before:top-[0.6em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-foreground before:content-['']">
                                 {renderMarkdownBold(bullet)}
                               </li>
                             ))}
@@ -498,11 +470,11 @@ export default function ProductArticle({ post, publishedDate }) {
             <section className="pt-6 sm:pt-8">
               <div className="max-w-4xl space-y-4">
                 {imageQuaternary.heading && (
-                  <h3 className="text-xl font-semibold leading-[1.3] tracking-[-0.01em] text-[#0C1412] sm:text-2xl text-left">
+                  <h3 className="text-xl font-semibold leading-[1.3] tracking-[-0.01em] text-foreground sm:text-2xl text-left">
                     {imageQuaternary.heading}
                   </h3>
                 )}
-                <figure className="relative overflow-hidden rounded-lg">
+                <figure className="relative overflow-hidden rounded-md">
                   <div className="aspect-[16/9] w-full relative">
                     <Image
                       src={imageQuaternary.image}
@@ -520,7 +492,7 @@ export default function ProductArticle({ post, publishedDate }) {
                   )}
                 </figure>
                 {imageQuaternary.description && (
-                  <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+                  <p className="text-[1.125rem] leading-[1.7] text-foreground text-left">
                     {imageQuaternary.description}
                   </p>
                 )}
@@ -535,7 +507,7 @@ export default function ProductArticle({ post, publishedDate }) {
                 {performance.heading && (
                   <h2
                     id="performance-heading"
-                    className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-[#0C1412] sm:text-3xl text-left"
+                    className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-3xl text-left"
                   >
                     {performance.heading}
                   </h2>
@@ -543,7 +515,7 @@ export default function ProductArticle({ post, publishedDate }) {
                 {Array.isArray(performance.paragraphs) && performance.paragraphs.length > 0 && (
                   <div className="space-y-4">
                     {performance.paragraphs.map((paragraph, index) => (
-                      <p key={index} className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+                      <p key={index} className="text-[1.125rem] leading-[1.7] text-foreground text-left">
                         {renderMarkdownBold(paragraph)}
                       </p>
                     ))}
@@ -558,11 +530,11 @@ export default function ProductArticle({ post, publishedDate }) {
             <section className="pt-6 sm:pt-8">
               <div className="max-w-4xl space-y-4">
                 {imageSecondary.heading && (
-                  <h3 className="text-xl font-semibold leading-[1.3] tracking-[-0.01em] text-[#0C1412] sm:text-2xl text-left">
+                  <h3 className="text-xl font-semibold leading-[1.3] tracking-[-0.01em] text-foreground sm:text-2xl text-left">
                     {imageSecondary.heading}
                   </h3>
                 )}
-                <figure className="relative overflow-hidden rounded-lg">
+                <figure className="relative overflow-hidden rounded-md">
                   <div className="aspect-[16/9] w-full relative">
                     <Image
                       src={imageSecondary.image}
@@ -580,7 +552,7 @@ export default function ProductArticle({ post, publishedDate }) {
                   )}
                 </figure>
                 {imageSecondary.description && (
-                  <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+                  <p className="text-[1.125rem] leading-[1.7] text-foreground text-left">
                     {imageSecondary.description}
                   </p>
                 )}
@@ -595,7 +567,7 @@ export default function ProductArticle({ post, publishedDate }) {
                 {userExperience.heading && (
                   <h2
                     id="user-experience-heading"
-                    className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-[#0C1412] sm:text-3xl text-left"
+                    className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-3xl text-left"
                   >
                     {userExperience.heading}
                   </h2>
@@ -603,7 +575,7 @@ export default function ProductArticle({ post, publishedDate }) {
                 {Array.isArray(userExperience.paragraphs) && userExperience.paragraphs.length > 0 && (
                   <div className="space-y-4">
                     {userExperience.paragraphs.map((paragraph, index) => (
-                      <p key={index} className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+                      <p key={index} className="text-[1.125rem] leading-[1.7] text-foreground text-left">
                         {renderMarkdownBold(paragraph)}
                       </p>
                     ))}
@@ -618,11 +590,11 @@ export default function ProductArticle({ post, publishedDate }) {
             <section className="pt-6 sm:pt-8">
               <div className="max-w-4xl space-y-4">
                 {imageQuinary.heading && (
-                  <h3 className="text-xl font-semibold leading-[1.3] tracking-[-0.01em] text-[#0C1412] sm:text-2xl text-left">
+                  <h3 className="text-xl font-semibold leading-[1.3] tracking-[-0.01em] text-foreground sm:text-2xl text-left">
                     {imageQuinary.heading}
                   </h3>
                 )}
-                <figure className="relative overflow-hidden rounded-lg">
+                <figure className="relative overflow-hidden rounded-md">
                   <div className="aspect-[16/9] w-full relative">
                     <Image
                       src={imageQuinary.image}
@@ -640,7 +612,7 @@ export default function ProductArticle({ post, publishedDate }) {
                   )}
                 </figure>
                 {imageQuinary.description && (
-                  <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+                  <p className="text-[1.125rem] leading-[1.7] text-foreground text-left">
                     {imageQuinary.description}
                   </p>
                 )}
@@ -655,7 +627,7 @@ export default function ProductArticle({ post, publishedDate }) {
                 {comparisons.heading && (
                   <h2
                     id="comparisons-heading"
-                    className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-[#0C1412] sm:text-3xl text-left"
+                    className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-3xl text-left"
                   >
                     {comparisons.heading}
                   </h2>
@@ -663,7 +635,7 @@ export default function ProductArticle({ post, publishedDate }) {
                 {Array.isArray(comparisons.paragraphs) && comparisons.paragraphs.length > 0 && (
                   <div className="space-y-4">
                     {comparisons.paragraphs.map((paragraph, index) => (
-                      <p key={index} className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+                      <p key={index} className="text-[1.125rem] leading-[1.7] text-foreground text-left">
                         {renderMarkdownBold(paragraph)}
                       </p>
                     ))}
@@ -679,11 +651,11 @@ export default function ProductArticle({ post, publishedDate }) {
               <div className="max-w-4xl space-y-4">
                 <h2
                   id="who-best-heading"
-                  className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-[#0C1412] sm:text-3xl text-left"
+                  className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-3xl text-left"
                 >
                   Who This Product Is Best For
                 </h2>
-                <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+                <p className="text-[1.125rem] leading-[1.7] text-foreground text-left">
                   {whoItsBestFor.text}
                 </p>
                 {affiliateLink && (
@@ -722,7 +694,7 @@ export default function ProductArticle({ post, publishedDate }) {
                 {prosCons.heading && (
                   <h2
                     id="pros-cons-heading"
-                    className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-[#0C1412] sm:text-3xl text-left"
+                    className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-3xl text-left"
                   >
                     {prosCons.heading || "Pros & Cons"}
                   </h2>
@@ -730,13 +702,13 @@ export default function ProductArticle({ post, publishedDate }) {
 
                 <div className="grid gap-6 md:grid-cols-2">
                   {Array.isArray(prosCons.pros) && prosCons.pros.length > 0 && (
-                    <div className="rounded-lg bg-white p-6 sm:p-7">
-                      <h4 className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-green-700 text-left">
+                    <div className="rounded-md bg-card p-6 sm:p-7">
+                      <h4 className="mb-4 text-sm font-semibold uppercase tracking-[0.08em] text-link text-left">
                         Pros
                       </h4>
                       <ul className="space-y-3 text-left">
                         {prosCons.pros.map((text, index) => (
-                          <li key={index} className="text-sm leading-normal text-black sm:text-base tracking-wide relative pl-6 before:absolute before:left-0 before:top-[0.6em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-black before:content-['']">
+                          <li key={index} className="text-sm leading-normal text-foreground sm:text-base tracking-normal relative pl-6 before:absolute before:left-0 before:top-[0.6em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-foreground before:content-['']">
                             {renderMarkdownBold(text)}
                           </li>
                         ))}
@@ -745,13 +717,13 @@ export default function ProductArticle({ post, publishedDate }) {
                   )}
 
                   {Array.isArray(prosCons.cons) && prosCons.cons.length > 0 && (
-                    <div className="rounded-lg bg-white p-6 sm:p-7">
-                      <h4 className="mb-4 text-sm font-semibold uppercase tracking-[0.15em] text-amber-700 text-left">
+                    <div className="rounded-md bg-card p-6 sm:p-7">
+                      <h4 className="mb-4 text-sm font-semibold uppercase tracking-[0.08em] text-muted text-left">
                         Cons
                       </h4>
                       <ul className="space-y-3 text-left">
                         {prosCons.cons.map((text, index) => (
-                          <li key={index} className="text-sm leading-normal text-black sm:text-base tracking-wide relative pl-6 before:absolute before:left-0 before:top-[0.6em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-black before:content-['']">
+                          <li key={index} className="text-sm leading-normal text-foreground sm:text-base tracking-normal relative pl-6 before:absolute before:left-0 before:top-[0.6em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-foreground before:content-['']">
                             {renderMarkdownBold(text)}
                           </li>
                         ))}
@@ -797,7 +769,7 @@ export default function ProductArticle({ post, publishedDate }) {
                 {conclusion.heading && (
                   <h2
                     id="conclusion-heading"
-                    className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-[#0C1412] sm:text-3xl text-left"
+                    className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-3xl text-left"
                   >
                     {conclusion.heading}
                   </h2>
@@ -808,7 +780,7 @@ export default function ProductArticle({ post, publishedDate }) {
                       {conclusion.paragraphs.map((paragraph, index) => (
                         <p
                           key={index}
-                          className="text-sm leading-normal text-black sm:text-base tracking-wide text-left"
+                          className="text-sm leading-normal text-foreground sm:text-base tracking-normal text-left"
                         >
                           {renderMarkdownBold(paragraph)}
                         </p>
@@ -816,8 +788,8 @@ export default function ProductArticle({ post, publishedDate }) {
                     </div>
                   )}
                 {conclusion.verdict && (
-                    <div className="rounded-lg bg-white p-6 sm:p-8">
-                    <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+                    <div className="rounded-md bg-card p-6 sm:p-8">
+                    <p className="text-[1.125rem] leading-[1.7] text-foreground text-left">
                       {conclusion.verdict}
                     </p>
                   </div>
@@ -852,125 +824,14 @@ export default function ProductArticle({ post, publishedDate }) {
           )}
 
           {/* FAQ Section - Toggle Box Style (matching MoneyArticle.js) */}
-          {post.faq && Array.isArray(post.faq) && post.faq.length > 0 && post.faqTitle && (
-            <section className="space-y-8 py-12" aria-labelledby="faq-heading">
-              <header className="max-w-4xl space-y-3">
-                <h2
-                  id="faq-heading"
-                  className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-[#0C1412] sm:text-3xl text-left"
-                >
-                  {post.faqTitle}
-                </h2>
-              </header>
-              <div className="max-w-4xl space-y-3">
-                {post.faq.map((item, index) => {
-                  const question = item.question ?? `FAQ ${index + 1}`;
-                  const answer = item.answer ?? '';
-                  const summaryId = `faq-summary-${index}`;
-                  const contentId = `faq-panel-${index}`;
-
-                  return (
-                    <details
-                      key={index}
-                      className="group rounded-lg bg-white p-5 sm:p-6"
-                    >
-                      <summary
-                        id={summaryId}
-                        className="flex cursor-pointer items-center justify-between gap-4 text-left text-base font-semibold text-[#111827] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3e3ce7] focus-visible:ring-offset-2 sm:text-lg"
-                      >
-                        <span>{question}</span>
-                        <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg border border-[#e5e7eb] text-[#6b7280] transition-all group-open:rotate-45 group-open:border-[#3e3ce7] group-open:text-[#3e3ce7]">
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2.5"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="h-5 w-5"
-                            aria-hidden="true"
-                          >
-                            <path d="M12 5v14" />
-                            <path d="M5 12h14" />
-                          </svg>
-                        </span>
-                      </summary>
-                      {answer && (
-                        <div
-                          id={contentId}
-                          role="region"
-                          aria-labelledby={summaryId}
-                          className="mt-4 space-y-4 pt-4"
-                        >
-                          {Array.isArray(answer) ? (
-                            answer.map((paragraph, pIndex) => (
-                              <p key={pIndex} className="text-base leading-normal text-black sm:text-base tracking-wide text-left">{paragraph}</p>
-                            ))
-                          ) : (
-                            <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left">{answer}</p>
-                          )}
-                        </div>
-                      )}
-                    </details>
-                  );
-                })}
-              </div>
-            </section>
-          )}
+          <ArticleFaq title={post.faqTitle} items={post.faq} />
 
           {/* Internal Links Section - SEO optimized */}
-          {post.internalLinks && Array.isArray(post.internalLinks) && post.internalLinks.length > 0 && post.internalLinksTitle && (
-            <section className="space-y-4" aria-labelledby="related-content">
-              <div className="max-w-4xl">
-                <h2
-                  id="related-content"
-                  className="text-2xl font-bold leading-[1.25] tracking-[-0.01em] text-[#0C1412] sm:text-3xl text-left"
-                >
-                  {post.internalLinksTitle}
-                </h2>
-                <nav aria-label="Related articles">
-                  <ul className="space-y-3 mt-4">
-                    {post.internalLinks.map((link, index) => (
-                      <li key={index}>
-                        <Link
-                          href={link.url}
-                          className="group flex items-start gap-3 pt-4 transition-all"
-                        >
-                          <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#3e3ce7] transition-colors group-hover:text-[#3e3ce7]/80"
-                            aria-hidden="true"
-                          >
-                            <path d="M5 12h14" />
-                            <path d="M12 5l7 7-7 7" />
-                          </svg>
-                          <div className="flex-1">
-                            <span className="font-semibold text-[#0C1412] transition-colors group-hover:text-[#3e3ce7]">
-                              {link.text}
-                            </span>
-                            {link.description && (
-                              <p className="mt-1 text-base leading-normal text-black sm:text-base tracking-wide text-left">{link.description}</p>
-                            )}
-                          </div>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              </div>
-            </section>
-          )}
+          <RelatedLinks title={post.internalLinksTitle} links={post.internalLinks} />
         </div>
 
         {/* Right Column - Sidebar */}
-        <div className="lg:col-span-4">
+        <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
           <SidebarContent />
         </div>
       </div>
@@ -1012,7 +873,7 @@ function SpecIcon({ label }) {
 
   return (
     <Icon
-      className="h-5 w-5 flex-shrink-0 text-[#6b7280] sm:h-[22px] sm:w-[22px]"
+      className="h-5 w-5 flex-shrink-0 text-muted sm:h-[22px] sm:w-[22px]"
       strokeWidth={2}
       aria-hidden="true"
     />
@@ -1078,11 +939,11 @@ function SectionHeader({ label, title }) {
   return (
     <header className="space-y-3">
       {label && (
-        <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#3e3ce7]">
+        <p className="text-xs font-semibold uppercase tracking-[0.15em] text-link">
           {label}
         </p>
       )}
-      <h2 className="text-3xl font-bold leading-[1.25] tracking-[-0.01em] text-[#111827] sm:text-4xl">
+      <h2 className="text-3xl font-bold leading-[1.25] tracking-[-0.01em] text-foreground sm:text-4xl">
         {title}
       </h2>
     </header>
@@ -1095,11 +956,11 @@ function ImageSection({ heading, description, image, alt }) {
   return (
     <section className="mx-auto max-w-5xl space-y-4">
       {heading && (
-        <h3 className="text-xl font-semibold leading-[1.3] tracking-[-0.01em] text-[#111827] sm:text-2xl">
+        <h3 className="text-xl font-semibold leading-[1.3] tracking-[-0.01em] text-foreground sm:text-2xl">
           {heading}
         </h3>
       )}
-      <figure className="relative overflow-hidden rounded-2xl border border-[#e5e7eb] bg-white shadow-sm">
+      <figure className="relative overflow-hidden rounded-md border border-line bg-card ">
         <div className="aspect-[16/9] w-full">
           <Image
             src={image}
@@ -1111,7 +972,7 @@ function ImageSection({ heading, description, image, alt }) {
           />
         </div>
         {description && (
-          <figcaption className="text-justify border-t border-[#e5e7eb] bg-[#f9fafb] px-4 py-3 text-sm leading-relaxed text-[#4b5563] sm:px-5 sm:py-4">
+          <figcaption className="text-justify border-t border-line bg-muted-surface px-4 py-3 text-sm leading-relaxed text-muted sm:px-5 sm:py-4">
             {description}
           </figcaption>
         )}
@@ -1131,7 +992,7 @@ function ContentSection({ label, title, paragraphs }) {
           {paragraphs.map((paragraph, index) => (
             <p
               key={index}
-              className="text-justify text-lg leading-[1.75] tracking-[0.01em] text-[#1f2937] sm:text-xl"
+              className="text-justify text-lg leading-[1.75] tracking-[0.01em] text-foreground sm:text-xl"
             >
               {renderMarkdownBold(paragraph)}
             </p>
@@ -1146,8 +1007,8 @@ function BenefitCard({ text, type }) {
   if (!text) return null;
 
   return (
-    <div className="rounded-lg border border-[#e5e7eb] bg-white p-4 sm:p-5">
-      <p className="text-base leading-normal text-black sm:text-base tracking-wide text-left">
+    <div className="rounded-md border border-line bg-card p-4 sm:p-5">
+      <p className="text-[1.125rem] leading-[1.7] text-foreground text-left">
         {renderMarkdownBold(text)}
       </p>
     </div>

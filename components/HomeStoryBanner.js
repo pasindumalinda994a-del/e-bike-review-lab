@@ -78,11 +78,11 @@ export default function HomeStoryBanner({
 
   return (
     <section
-      className="relative left-1/2 right-1/2 w-screen -translate-x-1/2 bg-[#0C1412] text-white"
+      className="relative left-1/2 right-1/2 w-screen -translate-x-1/2 bg-foreground text-white"
     >
       <div
         ref={containerRef}
-        className={`relative mx-auto w-full overflow-hidden rounded-3xl ${video ? 'h-[60vh] min-h-[400px] sm:h-[70vh] sm:min-h-[500px] md:h-[80vh] md:min-h-[600px]' : 'aspect-[2/1] max-w-[1400px]'}`}
+        className={`relative mx-auto w-full overflow-hidden rounded-md ${video ? 'h-[60vh] min-h-[400px] sm:h-[70vh] sm:min-h-[500px] md:h-[80vh] md:min-h-[600px]' : 'aspect-[2/1] max-w-[1400px]'}`}
       >
         {video ? (
           <>
@@ -131,7 +131,7 @@ export default function HomeStoryBanner({
             priority
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0C1412]/95 via-[#0C1412]/80 to-[#0C1412]/60" />
+        <div className="absolute inset-0 bg-foreground/70" />
         
         {/* Attractive Heading Overlay */}
         {heading && (
