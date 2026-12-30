@@ -2,6 +2,7 @@ import Image from "next/image";
 import AnimatedButton from "@/components/AnimatedButton";
 import DealCountdown from "@/components/DealCountdown";
 import SidebarContent from "@/components/SidebarContent";
+import { renderAd } from "@/components/ads/render-ad";
 import { getReviewLinkForDeal } from "@/lib/review-links";
 import ArticleBreadcrumb from "@/components/articles/ArticleBreadcrumb";
 import RelatedLinks from "@/components/articles/RelatedLinks";
@@ -706,11 +707,13 @@ export default function DealArticle({ post, publishedDate }) {
             </section>
           )}
 
+          {renderAd("endOfPost", post.slug)}
+
           <RelatedLinks title={post.internalLinksTitle} links={post.internalLinks} />
         </div>
 
         <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
-          <SidebarContent />
+          <SidebarContent adSlot={renderAd("sidebar", post.slug)} />
         </div>
       </div>
     </article>

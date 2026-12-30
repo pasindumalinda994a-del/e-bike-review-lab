@@ -7,6 +7,8 @@ import {
   informationalMdxComponents,
   RelatedGuides,
 } from "@/components/mdx/informational-components";
+import { renderAd } from "@/components/ads/render-ad";
+import remarkAdPlacement from "@/lib/remark-ad-placement";
 
 const BLUR_DATA_URL =
   "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAAIAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAhEAACAQMDBQAAAAAAAAAAAAABAgMABAUGIWGRkqGx0f/EABUBAQEAAAAAAAAAAAAAAAAAAAMF/8QAGhEAAgIDAAAAAAAAAAAAAAAAAAECEgMRkf/aAAwDAQACEQMRAD8AltJagyeH0AthI5xdrLcNM91BF5pX2HaH9bcfaSXWGaRmknyJckliyjqTzSlT54b6bk+h0R//9k=";
@@ -42,12 +44,16 @@ export default async function InformationalMdxArticle({
         .toUpperCase()
     : publishedDate || "";
 
+  const inPostAd = renderAd("inPost", post.slug, "guide");
+
   const { content } = await compileMDX({
     source,
-    components: informationalMdxComponents,
+    components: inPostAd
+      ? { ...informationalMdxComponents, InPostAd: () => inPostAd }
+      : informationalMdxComponents,
     options: {
       mdxOptions: {
-        remarkPlugins: [remarkGfm],
+        remarkPlugins: inPostAd ? [remarkGfm, remarkAdPlacement] : [remarkGfm],
       },
     },
   });
@@ -160,13 +166,15 @@ export default async function InformationalMdxArticle({
         <div className="space-y-8 lg:col-span-8">
           {content}
 
+          {renderAd("endOfPost", post.slug, "guide")}
+
           {relatedGuides.length > 0 && (
             <RelatedGuides guides={relatedGuides} />
           )}
         </div>
 
         <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
-          <SidebarContent />
+          <SidebarContent adSlot={renderAd("sidebar", post.slug, "guide")} />
         </div>
       </div>
     </article>

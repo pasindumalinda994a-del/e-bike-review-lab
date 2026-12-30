@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from 'react';
 import Image from 'next/image';
 import AnimatedButton from '@/components/AnimatedButton';
 import { getModelName, splitModelName } from '@/lib/split-model-name';
@@ -459,6 +460,7 @@ export default function DetailedProductReviews({
   products,
   heading,
   ctaLabel,
+  adSlot = null,
 }) {
   // Don't render if required fields are missing
   if (!heading || !ctaLabel) {
@@ -480,14 +482,16 @@ export default function DetailedProductReviews({
         </h2>
       </header>
 
-      <div className="max-w-4xl space-y-16 sm:space-y-20 md:space-y-24">
+      <div className={`max-w-4xl space-y-16 sm:space-y-20 md:space-y-24${adSlot ? " ad-slot-reviews" : ""}`}>
         {products.map((product, index) => (
-          <ProductReviewCard
-            key={product.id ?? index}
-            product={product}
-            index={index}
-            ctaLabel={ctaLabel}
-          />
+          <Fragment key={product.id ?? index}>
+            <ProductReviewCard
+              product={product}
+              index={index}
+              ctaLabel={ctaLabel}
+            />
+            {index === 2 ? adSlot : null}
+          </Fragment>
         ))}
       </div>
     </section>

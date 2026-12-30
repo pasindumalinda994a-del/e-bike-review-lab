@@ -14,6 +14,7 @@ x-zsd:
       - app/layout.js
       - components/SiteHeader.js
       - components/articles/ProductArticle.js
+      - public/document/Blog ad placement guide.md
   review:
     status: draft
   intent:
@@ -46,6 +47,7 @@ x-zsd:
       - components/articles/BrandArticle.js
       - components/articles/DealArticle.js
       - components/articles/InformationalMdxArticle.js
+      - components/ads/AdSlot.js
     style-sources:
       - app/globals.css
     font-assets:
@@ -62,6 +64,7 @@ x-zsd:
     - Sticky sidebar on large screens is allowed only if it does not cover article content. Offset is `lg:top-24` so it clears the sticky header.
     - The `npm run lint` script currently fails before linting because ESLint 8 cannot load `eslint.config.mjs` (`eslint/config`). This is pre-existing and was left unchanged.
     - Live 404 preview is blocked by middleware, which 301s unknown paths to `/`. `not-found.js` is restyled; middleware was left unchanged.
+    - AdSense slot IDs are not set in `lib/ads.js`. Unset slots stay hidden in production. The mobile anchor ad is off by default.
   layout:
     content-max: 1440px
     reading-max: 68ch
@@ -70,6 +73,13 @@ x-zsd:
     sm: 640px
     md: 768px
     lg: 1024px
+    xl: 1280px
+  ads:
+    unit-compact: 300x250
+    unit-regular: 336x280
+    unit-banner: 728x90
+    gutter-bleed: 6px
+    sticky-min-height: 820px
   border:
     width-default: 1px
     color-default: "{colors.outline}"
@@ -232,6 +242,18 @@ components:
     typography: "{typography.body-sm}"
     rounded: "{rounded.none}"
     padding: "{spacing.section}"
+  ad-slot:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface-muted}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.lg}"
+  ad-slot-preview:
+    backgroundColor: "{colors.surface-card}"
+    textColor: "{colors.on-surface-muted}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.md}"
 ---
 
 # EBikeReviewLab
@@ -381,6 +403,21 @@ Use `chip` for deal promo labels.
 Use `footer` for the site footer.
 On hover, footer links use `primary`.
 
+### Ad slot
+
+Use `ad-slot` on home, category, and article pages.
+Put one ad mid-article, except on deal pages, and one after the body, with `section` clearance.
+Use `unit-compact` below `sm` and `unit-regular` from `sm`.
+From the `xl` breakpoint, put one `unit-compact` ad below the sidebar About card with `spacing.xl` clearance.
+
+On listing pages, put up to two ads between content blocks. Use `unit-banner` there from `lg`.
+Frame slots with `outline` rules and label them "Advertisements".
+Reserve the unit size. At `viewport-min`, use `gutter-bleed`.
+Below `sticky-min-height`, do not pin a sidebar with an ad.
+
+Use `ad-slot-preview` for a sample ad in development.
+Below `md`, an optional Google anchor ad can show.
+
 ## Do's and Don'ts
 
 - Do use named tokens for repeated values.
@@ -390,6 +427,7 @@ On hover, footer links use `primary`.
 - Do not hide keyboard focus.
 - Do not rewrite article content.
 - Do not add placeholder images when a file is missing.
+- Do not crop, round, animate, or accent ads.
 
 ## Motion
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -43,7 +44,7 @@ function formatDateAndAuthor(dateString, post) {
 }
 
 // Category grid used on category landing pages with LatestPosts style.
-export default function CategoryGrid({ posts = [] }) {
+export default function CategoryGrid({ posts = [], adSlot = null }) {
   if (!posts.length) {
     return null;
   }
@@ -57,8 +58,8 @@ export default function CategoryGrid({ posts = [] }) {
             post?.metaDescription ?? post?.introduction ?? post?.excerpt ?? "";
 
           return (
+            <Fragment key={post.slug}>
             <article
-              key={post.slug}
               className="flex h-full flex-col rounded-md"
             >
               <Link
@@ -108,6 +109,9 @@ export default function CategoryGrid({ posts = [] }) {
                 </div>
               </Link>
             </article>
+            {/* Six cards fill complete rows at every grid width. */}
+            {index === 5 && adSlot ? <div className="ad-slot-grid">{adSlot}</div> : null}
+            </Fragment>
           );
         })}
         </div>

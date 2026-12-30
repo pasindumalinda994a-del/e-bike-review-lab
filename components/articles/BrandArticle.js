@@ -1,5 +1,6 @@
 import Image from "next/image";
 import SidebarContent from "@/components/SidebarContent";
+import { renderAd } from "@/components/ads/render-ad";
 import AnimatedButton from "@/components/AnimatedButton";
 import ArticleBreadcrumb from "@/components/articles/ArticleBreadcrumb";
 import ArticleFaq from "@/components/articles/ArticleFaq";
@@ -353,6 +354,8 @@ export default function BrandArticle({ post, publishedDate }) {
             )}
           </BrandSection>
 
+          {renderAd("inPost", post.slug)}
+
           <BrandSection
             id="design-build"
             title={designAndBuildQuality.heading || "Design and Build Quality"}
@@ -598,10 +601,12 @@ export default function BrandArticle({ post, publishedDate }) {
               </p>
             )}
           </BrandSection>
+
+          {renderAd("endOfPost", post.slug)}
         </div>
 
         <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
-          <SidebarContent />
+          <SidebarContent adSlot={renderAd("sidebar", post.slug)} />
         </div>
       </div>
     </article>

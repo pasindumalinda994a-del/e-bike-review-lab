@@ -16,6 +16,7 @@ import {
   Zap,
 } from "lucide-react";
 import SidebarContent from "@/components/SidebarContent";
+import { renderAd } from "@/components/ads/render-ad";
 import AnimatedButton from "@/components/AnimatedButton";
 import ArticleBreadcrumb from "@/components/articles/ArticleBreadcrumb";
 import ArticleFaq from "@/components/articles/ArticleFaq";
@@ -265,6 +266,8 @@ export default function ProductArticle({ post, publishedDate }) {
               </div>
             </section>
           )}
+
+          {renderAd("inPost", post.slug)}
 
           {/* Specifications Section */}
           {(specs.heading || specs.items?.length) && (
@@ -826,13 +829,15 @@ export default function ProductArticle({ post, publishedDate }) {
           {/* FAQ Section - Toggle Box Style (matching MoneyArticle.js) */}
           <ArticleFaq title={post.faqTitle} items={post.faq} />
 
+          {renderAd("endOfPost", post.slug)}
+
           {/* Internal Links Section - SEO optimized */}
           <RelatedLinks title={post.internalLinksTitle} links={post.internalLinks} />
         </div>
 
         {/* Right Column - Sidebar */}
         <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
-          <SidebarContent />
+          <SidebarContent adSlot={renderAd("sidebar", post.slug)} />
         </div>
       </div>
     </article>

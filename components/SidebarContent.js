@@ -8,7 +8,7 @@ import { getSidebarFeaturedPosts } from "../lib/mock-data";
 import FeaturedPostsCarousel from "./FeaturedPostsCarousel";
 
 // About sidebar card component matching the design
-export default async function SidebarContent() {
+export default async function SidebarContent({ adSlot = null } = {}) {
   const activeDeals = getActiveDealPosts();
   // Get featured posts from placements
   const featuredPosts = await getSidebarFeaturedPosts();
@@ -63,6 +63,8 @@ export default async function SidebarContent() {
 
         
       </div>
+
+      {adSlot}
 
       <DealsSidebarBanner activeDeals={activeDeals} />
 

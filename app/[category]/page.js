@@ -2,6 +2,7 @@ import CategoryGrid from '@/components/CategoryGrid';
 import CategoryHero from '@/components/CategoryHero';
 import HomeNewsletter from '@/components/HomeNewsletter';
 import JsonLdSchema from '@/components/JsonLdSchema';
+import { renderAd, renderPageAd } from '@/components/ads/render-ad';
 import { notFound } from 'next/navigation';
 import {
   getAllCategories,
@@ -65,7 +66,12 @@ export default async function CategoryPage({ params }) {
         description={categoryMeta?.description}
       />
 
-      <CategoryGrid posts={posts} />
+      <CategoryGrid
+        posts={posts}
+        adSlot={posts.length >= 9 ? renderAd('listingMid', category) : null}
+      />
+
+      {renderPageAd('listingBottom', category)}
 
       <HomeNewsletter />
     </div>

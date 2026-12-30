@@ -3,6 +3,7 @@ import ComparisonTable from "@/components/ComparisonTable";
 import DetailedProductReviews from "@/components/DetailedProductReviews";
 import BuyersGuide from "@/components/BuyersGuide";
 import SidebarContent from "@/components/SidebarContent";
+import { renderAd } from "@/components/ads/render-ad";
 import ArticleBreadcrumb from "@/components/articles/ArticleBreadcrumb";
 import ArticleFaq from "@/components/articles/ArticleFaq";
 import RelatedLinks from "@/components/articles/RelatedLinks";
@@ -19,6 +20,11 @@ import { renderInlineMarkdownLinks } from "@/lib/render-inline-markdown-links";
  * @param {string} props.publishedDate - Formatted publication date
  */
 export default function MoneyArticle({ post, publishedDate }) {
+  const inPostAd = renderAd("inPost", post.slug);
+  const adInsideReviews = Boolean(
+    post.topProductsHeading && post.productCtaLabel && post.products?.length > 3,
+  );
+
   // Normalize introduction paragraphs (money.js uses array format)
   const introductionParagraphs = Array.isArray(post.introductionParagraphs)
     ? post.introductionParagraphs
@@ -206,8 +212,11 @@ export default function MoneyArticle({ post, publishedDate }) {
               products={post.products}
               heading={post.topProductsHeading}
               ctaLabel={post.productCtaLabel}
+              adSlot={adInsideReviews ? inPostAd : null}
             />
           )}
+
+          {!adInsideReviews && inPostAd}
 
           {/* Buyer's Guide Section - Dark gradient matching header */}
           {hasBuyersGuideSections ? (
@@ -308,13 +317,15 @@ export default function MoneyArticle({ post, publishedDate }) {
             }
           />
 
+          {renderAd("endOfPost", post.slug)}
+
           {/* Internal Links Section - SEO optimized */}
           <RelatedLinks title={post.internalLinksTitle} links={post.internalLinks} />
         </div>
 
         {/* Right Column - Sidebar */}
         <div className="lg:col-span-4 lg:sticky lg:top-24 lg:self-start">
-          <SidebarContent />
+          <SidebarContent adSlot={renderAd("sidebar", post.slug)} />
         </div>
       </div>
 

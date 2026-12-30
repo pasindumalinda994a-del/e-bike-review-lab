@@ -7,6 +7,7 @@ import HomeShowcase from '@/components/HomeShowcase';
 import HomeStoryBanner from '@/components/HomeStoryBanner';
 import JsonLdSchema from '@/components/JsonLdSchema';
 import LatestPosts from '@/components/LatestPosts';
+import { renderPageAd } from '@/components/ads/render-ad';
 import { placements as placementConfig } from '@/content/placements';
 import { getAllBlogPosts, getHomePlacements } from '@/lib/mock-data';
 import { buildWebsiteSchema } from '@/lib/metadata';
@@ -97,12 +98,14 @@ export default async function HomePage() {
         highlight={showcaseHighlight}
         sidebar={showcaseSidebar}
       />
+      {renderPageAd('listingMid', 'home')}
       <HomeCategories />
       <LatestPosts
         posts={latestPostsForGrid}
         heading="Latest posts"
         maxPosts={latestPostsMax}
       />
+      {renderPageAd('listingBottom', 'home')}
       <HomeNewsletter />
       <Script
         src="http://classic.avantlink.com/affiliate_app_confirm.php?mode=js&authResponse=9bf780bdf12e6d1f7d42cfdc557706a3fcce6085"
